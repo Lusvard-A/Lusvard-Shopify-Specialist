@@ -1,1 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lusvard | Shopify Developer & E-commerce Data Analyst</title>
+    <meta name="description" content="Shopify Developer and E-commerce Data Analyst specializing in theme customization, CRO, and data-driven storefront optimization.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Animate On Scroll (AOS) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0d9488', // Teal 600
+                        primaryDark: '#0f766e', // Teal 700
+                        dark: '#0f172a', // Slate 900
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+        }
+        .portfolio-item:hover .overlay {
+            opacity: 1;
+        }
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.95);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        .lightbox.active {
+            display: flex;
+        }
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-700 antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed w-full top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">L</div>
+                    <span class="font-bold text-xl text-dark tracking-tight">Lusvard</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-slate-600 hover:text-primary font-medium transition-colors">About</a>
+                    <a href="#services" class="text-slate-600 hover:text-primary font-medium transition-colors">Services</a>
+                    <a href="#skills" class="text-slate-600 hover:text-primary font-medium transition-colors">Skills</a>
+                    <a href="#portfolio" class="text-slate-600 hover:text-primary font-medium transition-colors">Portfolio</a>
+                </div>
+                <div class="hidden md:flex">
+                    <a href="#contact" class="bg-dark text-white px-6 py-2.5 rounded-full font-medium hover:bg-primary transition-colors duration-300">
+                        Let's Talk
+                    </a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-dark focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#about" class="block px-3 py-3 text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md">About</a>
+                <a href="#services" class="block px-3 py-3 text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md">Services</a>
+                <a href="#skills" class="block px-3 py-3 text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md">Skills</a>
+                <a href="#portfolio" class="block px-3 py-3 text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md">Portfolio</a>
+                <a href="#contact" class="block px-3 py-3 text-base font-medium text-primary font-bold">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute inset-0 -z-10">
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right" data-aos-duration="1000">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-6">
+                        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                        Available for Projects
+                    </div>
+                    <h1 class="text-4xl lg:text-6xl font-extrabold text-dark leading-tight mb-6">
+                        Building High-Performance <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-teal-400">Shopify Stores</span> Backed by Data.
+                    </h1>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed max-w-2xl">
+                        I combine Shopify development, storefront optimization, and data analysis to help e-commerce businesses improve their websites and make informed, profitable decisions.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#portfolio" class="bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-primaryDark transition-all duration-300 shadow-lg shadow-primary/25 flex items-center gap-2">
+                            View My Work <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contact" class="bg-white text-dark border border-slate-200 px-8 py-4 rounded-full font-semibold hover:border-primary hover:text-primary transition-all duration-300 flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4"></i> Get in Touch
+                        </a>
+                    </div>
+                    
+                    <div class="mt-10 flex items-center gap-6 text-slate-500">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary"></i>
+                            <span class="text-sm font-medium">Shopify Expert</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary"></i>
+                            <span class="text-sm font-medium">Data-Driven</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary"></i>
+                            <span class="text-sm font-medium">CRO Focused</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="5444cfaa-a8fe-4929-b79b-fea03690e0d2.jpg" alt="Lusvard Profile" class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <!-- Decorative elements -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl border border-slate-100 z-20 hidden sm:block">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-green-100 p-2 rounded-lg">
+                                <i data-lucide="trending-up" class="w-6 h-6 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Focus</p>
+                                <p class="text-sm font-bold text-dark">Conversion & Growth</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-6 -right-6 bg-white p-4 rounded-xl shadow-xl border border-slate-100 z-20 hidden sm:block">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-blue-100 p-2 rounded-lg">
+                                <i data-lucide="code-2" class="w-6 h-6 text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Stack</p>
+                                <p class="text-sm font-bold text-dark">Liquid, HTML, JS</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-4" data-aos="fade-up">
+                    <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">About Me</h2>
+                    <h3 class="text-3xl lg:text-4xl font-bold text-dark mb-6">Bridging the gap between design, development, and data.</h3>
+                    <div class="w-20 h-1 bg-primary rounded-full"></div>
+                </div>
+                <div class="lg:col-span-8 space-y-6 text-lg text-slate-600 leading-relaxed" data-aos="fade-up" data-aos-delay="100">
+                    <p>
+                        My professional background includes financial modeling, market research, performance analysis, and investment reporting. I have extensive experience working with complex datasets, evaluating business performance, and preparing analytical reports that support strategic decision-making.
+                    </p>
+                    <p>
+                        This analytical mindset helps me approach e-commerce projects with a sharp focus on <strong class="text-dark">usability, performance, and business objectives</strong>. I don't just build websites; I build digital experiences optimized for conversion and backed by data.
+                    </p>
+                    <p>
+                        I can help customize Shopify themes, improve storefront layouts, develop high-converting landing pages, refine product pages, and implement responsive design adjustments. I work fluently with HTML, CSS, JavaScript, and Liquid to customize existing storefronts and implement front-end improvements based on precise project requirements.
+                    </p>
+                    <div class="pt-4 grid sm:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="bar-chart-3" class="w-6 h-6 text-primary mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h4 class="font-bold text-dark">Research-Driven</h4>
+                                <p class="text-sm text-slate-500">Market research and professional presentations inform every design choice.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="layout-template" class="w-6 h-6 text-primary mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h4 class="font-bold text-dark">Structured Approach</h4>
+                                <p class="text-sm text-slate-500">Organized, scalable code and systematic optimization for long-term growth.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">How I Can Help</h2>
+                <h3 class="text-3xl lg:text-4xl font-bold text-dark mb-4">Targeted E-commerce Solutions</h3>
+                <p class="text-slate-600">Whether you need storefront customization or analytical support, I bring a structured approach to each project.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-12 h-12 bg-teal-50 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="shopping-bag" class="w-6 h-6 text-primary"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">Shopify Theme Customization</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">Tailoring Shopify themes using Liquid, HTML, CSS, and JavaScript to match your brand identity and functional needs.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="monitor" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">Landing Page Development</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">Designing and developing high-converting, responsive landing pages optimized for specific campaigns and audiences.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="zap" class="w-6 h-6 text-amber-600"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">Storefront Optimization & CRO</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">Refining product pages, improving UI/UX, and implementing responsive adjustments to maximize conversion rates.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="pie-chart" class="w-6 h-6 text-purple-600"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">E-commerce Data Analysis</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">Leveraging Excel, Power BI, Python, and SQL to analyze performance data and support data-driven business improvements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div data-aos="fade-right">
+                    <h2 class="text-teal-400 font-bold tracking-wide uppercase text-sm mb-2">Technical Expertise</h2>
+                    <h3 class="text-3xl lg:text-4xl font-bold mb-6">A versatile toolkit for modern e-commerce.</h3>
+                    <p class="text-slate-400 mb-8 leading-relaxed">
+                        My technical toolkit provides a strong foundation for analyzing performance data, organizing insights, and implementing front-end improvements. I combine creative development with rigorous analytical methods.
+                    </p>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-teal-400 font-semibold hover:text-teal-300 transition-colors">
+                        Discuss your project <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                
+                <div class="grid sm:grid-cols-2 gap-6" data-aos="fade-left">
+                    <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
+                        <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                            <i data-lucide="code" class="w-5 h-5 text-teal-400"></i> Development
+                        </h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">Shopify Development</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">Shopify Liquid</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">HTML5</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">CSS3</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">JavaScript</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
+                        <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                            <i data-lucide="layout" class="w-5 h-5 text-teal-400"></i> Design & CRO
+                        </h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">UI/UX Design</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">Responsive Design</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">CRO</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">Landing Pages</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
+                        <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                            <i data-lucide="database" class="w-5 h-5 text-teal-400"></i> Data & Analytics
+                        </h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">Data Analysis</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">Microsoft Excel</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">Power BI</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">Python</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">SQL</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
+                        <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                            <i data-lucide="search" class="w-5 h-5 text-teal-400"></i> Strategy
+                        </h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">Market Research</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">Financial Modeling</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">Forecasting</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm text-slate-200">Data Visualization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+                <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">My Work</h2>
+                <h3 class="text-3xl lg:text-4xl font-bold text-dark mb-4">Selected Projects & Case Studies</h3>
+                <p class="text-slate-600">A glimpse into my Shopify customizations, landing pages, UI/UX improvements, and data dashboards.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" data-aos="fade-up" data-aos-delay="100">
+                <button class="filter-btn active px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-dark text-white" data-filter="all">All Work</button>
+                <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-slate-100 text-slate-600 hover:bg-slate-200" data-filter="shopify">Shopify Themes</button>
+                <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-slate-100 text-slate-600 hover:bg-slate-200" data-filter="landing">Landing Pages</button>
+                <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-slate-100 text-slate-600 hover:bg-slate-200" data-filter="uiux">UI/UX & CRO</button>
+                <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-slate-100 text-slate-600 hover:bg-slate-200" data-filter="data">Data & Analytics</button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Items will be injected here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+            <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Get In Touch</h2>
+            <h3 class="text-3xl lg:text-5xl font-bold text-dark mb-6">Let's optimize your e-commerce business.</h3>
+            <p class="text-slate-600 text-lg mb-10 max-w-2xl mx-auto">
+                Whether you need Shopify theme customization, landing page development, product page improvements, or analytical support, I'm ready to help.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-6 mb-12">
+                <a href="mailto:your.email@example.com" class="flex items-center justify-center gap-3 bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-primaryDark transition-all duration-300 shadow-lg shadow-primary/25">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                    your.email@example.com
+                </a>
+                <a href="#" class="flex items-center justify-center gap-3 bg-white text-dark border border-slate-200 px-8 py-4 rounded-full font-semibold hover:border-primary hover:text-primary transition-all duration-300">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    LinkedIn Profile
+                </a>
+            </div>
+
+            <div class="pt-10 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-sm">
+                <p>&copy; 2024 Lusvard. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-primary transition-colors">GitHub</a>
+                    <a href="#" class="hover:text-primary transition-colors">LinkedIn</a>
+                    <a href="#" class="hover:text-primary transition-colors">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-white hover:text-primary transition-colors z-50" onclick="closeLightbox()">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <div id="lightbox-content" class="lightbox-content relative" onclick="event.stopPropagation()">
+            <!-- Content injected via JS -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Initialize Animate On Scroll
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+            easing: 'ease-out-cubic',
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Portfolio Data
+        const portfolioData = [
+            // Videos
+            { type: 'video', src: 'landing page.mp4', category: 'landing', title: 'High-Converting Landing Page', desc: 'Custom landing page development' },
+            { type: 'video', src: 'product.mp4', category: 'shopify', title: 'Product Page Optimization', desc: 'Enhanced product detail layout' },
+            { type: 'video', src: 'about us .mp4', category: 'shopify', title: 'Brand Story & About Us', desc: 'Custom theme section development' },
+            { type: 'video', src: 'accessories.mp4', category: 'uiux', title: 'Accessories Collection UI', desc: 'Improved navigation and filtering' },
+            { type: 'video', src: 'size chart.mp4', category: 'uiux', title: 'Interactive Size Chart', desc: 'Custom CRO feature implementation' },
+            { type: 'video', src: 'care guide.mp4', category: 'uiux', title: 'Product Care Guide Feature', desc: 'Enhanced post-purchase experience' },
+            
+            // Images (Distributed logically across categories)
+            { type: 'image', src: '404.png', category: 'uiux', title: 'Custom 404 Page Design', desc: 'Branded error page with navigation' },
+            { type: 'image', src: 'Beige New Product Mockup Now Available Facebook Post.png', category: 'uiux', title: 'Social & Storefront Mockup', desc: 'Cohesive cross-channel design' },
+            { type: 'image', src: 'Screenshot 2026-11-10 192107.png', category: 'shopify', title: 'Shopify Theme Customization', desc: 'Homepage layout refinement' },
+            { type: 'image', src: 'Screenshot 2026-11-10 192358.png', category: 'shopify', title: 'Collection Page Layout', desc: 'Grid optimization and filtering' },
+            { type: 'image', src: 'Screenshot 2026-11-10 192729.png', category: 'landing', title: 'Campaign Landing Page', desc: 'Focused conversion layout' },
+            { type: 'image', src: 'Screenshot 2026-11-10 192756.png', category: 'landing', title: 'Landing Page Hero Section', desc: 'High-impact visual hierarchy' },
+            { type: 'image', src: 'Screenshot 2026-11-10 193012.png', category: 'shopify', title: 'Product Detail Page', desc: 'Sticky add-to-cart implementation' },
+            { type: 'image', src: 'Screenshot 2026-11-10 193052.png', category: 'uiux', title: 'Mobile Navigation UX', desc: 'Streamlined mobile menu' },
+            { type: 'image', src: 'Screenshot 2026-11-10 193300.png', category: 'landing', title: 'Landing Page Features', desc: 'Benefit-driven content layout' },
+            { type: 'image', src: 'Screenshot 2026-11-10 193322.png', category: 'landing', title: 'Testimonial Section', desc: 'Social proof integration' },
+            { type: 'image', src: 'Screenshot 2026-11-10 193903.png', category: 'data', title: 'Performance Dashboard', desc: 'Power BI sales analysis' },
+            { type: 'image', src: 'Screenshot 2026-11-10 194027.png', category: 'shopify', title: 'Cart Drawer Customization', desc: 'Slide-out cart UI improvement' },
+            { type: 'image', src: 'Screenshot 2026-11-10 194044.png', category: 'shopify', title: 'Footer Redesign', desc: 'Improved site-wide navigation' },
+            { type: 'image', src: 'Screenshot 2026-11-10 194107.png', category: 'landing', title: 'Email Capture Module', desc: 'CRO-focused lead generation' },
+            { type: 'image', src: 'Screenshot 2026-11-10 194240.png', category: 'uiux', title: 'Product Badge System', desc: 'Visual hierarchy for promotions' },
+            { type: 'image', src: 'Screenshot 2026-11-10 194424.png', category: 'data', title: 'Inventory Forecasting', desc: 'Excel-based demand modeling' },
+            { type: 'image', src: 'Screenshot 2026-11-10 194457.png', category: 'data', title: 'Customer Cohort Analysis', desc: 'Retention metrics visualization' },
+            { type: 'image', src: 'Screenshot 2026-11-10 194541.png', category: 'uiux', title: 'Search Autocomplete', desc: 'Enhanced discovery UX' },
+            { type: 'image', src: 'Screenshot 2026-11-10 194614.png', category: 'shopify', title: 'Mega Menu Implementation', desc: 'Complex category navigation' },
+            { type: 'image', src: 'Screenshot 2026-11-10 194642.png', category: 'shopify', title: 'Blog Layout Customization', desc: 'Editorial-style content display' },
+            { type: 'image', src: 'Screenshot 2026-11-10 194659.png', category: 'uiux', title: 'Checkout UI Refinement', desc: 'Friction reduction strategies' },
+            { type: 'image', src: 'Screenshot 2026-11-10 194750.png', category: 'data', title: 'Marketing ROI Dashboard', desc: 'Campaign performance tracking' },
+            { type: 'image', src: 'Screenshot 2026-11-10 194820.png', category: 'landing', title: 'FAQ Accordion Section', desc: 'Interactive content design' },
+            { type: 'image', src: 'Screenshot 2026-11-10 194849.png', category: 'landing', title: 'Countdown Timer Module', desc: 'Urgency-driven CRO element' },
+            { type: 'image', src: 'Screenshot 2026-11-10 194910.png', category: 'uiux', title: 'Image Gallery Zoom', desc: 'Enhanced product visualization' },
+            { type: 'image', src: 'Screenshot 2026-11-10 195011.png', category: 'uiux', title: 'Color Swatch Selector', desc: 'Intuitive variant selection' },
+            { type: 'image', src: 'Screenshot 2026-11-10 195658.png', category: 'shopify', title: 'Announcement Bar', desc: 'Customizable promotional banner' },
+            { type: 'image', src: 'Screenshot 2026-11-10 195728.png', category: 'shopify', title: 'Related Products Carousel', desc: 'Cross-sell optimization' },
+            { type: 'image', src: 'Screenshot 2026-11-10 195750.png', category: 'landing', title: 'Video Background Hero', desc: 'Engaging multimedia layout' },
+            { type: 'image', src: 'Screenshot 2026-11-10 195825.png', category: 'uiux', title: 'Loading State Design', desc: 'Micro-interaction improvements' },
+            { type: 'image', src: 'Screenshot 2026-11-10 195903.png', category: 'data', title: 'Website Traffic Analysis', desc: 'Google Analytics + Power BI' },
+            { type: 'image', src: 'Screenshot 2026-11-10 195953.png', category: 'data', title: 'Financial Modeling Sheet', desc: 'E-commerce revenue forecasting' },
+            { type: 'image', src: 'Screenshot 2026-11-10 200019.png', category: 'data', title: 'Market Research Report', desc: 'Competitor analysis presentation' },
+            { type: 'image', src: 'Screenshot 2026-11-10 215855.png', category: 'uiux', title: 'Typography Scale', desc: 'Brand consistency guidelines' },
+            { type: 'image', src: 'Screenshot 2026-11-10 215909.png', category: 'uiux', title: 'Button State Variations', desc: 'Interactive element design' },
+            { type: 'image', src: 'Screenshot 2026-11-10 220134.png', category: 'data', title: 'SQL Query Optimization', desc: 'Database performance tuning' },
+            { type: 'image', src: 'Screenshot 2026-11-10 220201.png', category: 'data', title: 'Python Data Cleaning', desc: 'Automated data preprocessing' }
+        ];
+
+        // Render Portfolio
+        const portfolioGrid = document.getElementById('portfolio-grid');
+        
+        function renderPortfolio(filter = 'all') {
+            portfolioGrid.innerHTML = '';
+            const filteredData = filter === 'all' ? portfolioData : portfolioData.filter(item => item.category === filter);
+            
+            filteredData.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'portfolio-item group relative bg-slate-100 rounded-xl overflow-hidden cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300';
+                div.setAttribute('data-aos', 'fade-up');
+                div.setAttribute('data-aos-delay', (index % 3) * 100);
+                div.onclick = () => openLightbox(item);
+                
+                let mediaHtml = '';
+                if (item.type === 'video') {
+                    mediaHtml = `
+                        <video class="w-full h-64 object-cover" muted loop playsinline>
+                            <source src="${item.src}" type="video/mp4">
+                        </video>
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-colors">
+                            <div class="w-14 h-14 bg-white/90 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                <i data-lucide="play" class="w-6 h-6 text-dark ml-1"></i>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    mediaHtml = `
+                        <img src="${item.src}" alt="${item.title}" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-dark/0 group-hover:bg-dark/40 transition-colors duration-300 flex items-center justify-center">
+                            <div class="w-14 h-14 bg-white/90 rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 group-hover:scale-100 scale-50 transition-all duration-300">
+                                <i data-lucide="maximize-2" class="w-6 h-6 text-dark"></i>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                div.innerHTML = `
+                    ${mediaHtml}
+                    <div class="p-5 bg-white">
+                        <div class="text-xs font-bold text-primary uppercase tracking-wider mb-1">${item.category.replace('uiux', 'UI/UX & CRO').replace('landing', 'Landing Pages').replace('shopify', 'Shopify Themes').replace('data', 'Data & Analytics')}</div>
+                        <h4 class="font-bold text-dark text-lg mb-1">${item.title}</h4>
+                        <p class="text-slate-500 text-sm">${item.desc}</p>
+                    </div>
+                `;
+                portfolioGrid.appendChild(div);
+            });
+            
+            // Re-initialize icons and AOS for new elements
+            lucide.createIcons();
+            
+            // Add hover play for videos
+            document.querySelectorAll('.portfolio-item video').forEach(video => {
+                video.parentElement.parentElement.addEventListener('mouseenter', () => video.play());
+                video.parentElement.parentElement.addEventListener('mouseleave', () => {
+                    video.pause();
+                    video.currentTime = 0;
+                });
+            });
+        }
+
+        // Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-dark', 'text-white');
+                    b.classList.add('bg-slate-100', 'text-slate-600');
+                });
+                btn.classList.remove('bg-slate-100', 'text-slate-600');
+                btn.classList.add('bg-dark', 'text-white');
+                renderPortfolio(btn.dataset.filter);
+            });
+        });
+
+        // Initial Render
+        renderPortfolio();
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxContent = document.getElementById('lightbox-content');
+
+        function openLightbox(item) {
+            lightboxContent.innerHTML = '';
+            if (item.type === 'video') {
+                lightboxContent.innerHTML = `
+                    <video controls autoplay class="max-w-[80vw] max-h-[80vh] rounded-lg">
+                        <source src="${item.src}" type="video/mp4">
+                    </video>
+                    <div class="absolute -bottom-12 left-0 text-white text-center w-full">
+                        <h3 class="text-xl font-bold">${item.title}</h3>
+                        <p class="text-slate-300">${item.desc}</p>
+                    </div>
+                `;
+            } else {
+                lightboxContent.innerHTML = `
+                    <img src="${item.src}" alt="${item.title}" class="max-w-[80vw] max-h-[80vh] rounded-lg object-contain">
+                    <div class="absolute -bottom-12 left-0 text-white text-center w-full">
+                        <h3 class="text-xl font-bold">${item.title}</h3>
+                        <p class="text-slate-300">${item.desc}</p>
+                    </div>
+                `;
+            }
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            lightboxContent.innerHTML = '';
+            document.body.style.overflow = '';
+        }
+
+        // Close lightbox on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>
