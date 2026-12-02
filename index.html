@@ -10,7 +10,7 @@
 <style>
 :root{
   --bg:#0e0f12; --bg2:#14161b; --card:#191c22; --line:#2a2e37;
-  --fg:#eceae6; --mut:#9aa0ab; --acc:#d4a468;
+  --fg:#eceae6; --mut:#9aa0ab; --acc:#d4a468; --acc2:#cf9a5f;
   --r:16px; --tr:all .35s cubic-bezier(.25,.46,.45,.94);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -23,12 +23,6 @@ h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-heigh
 .wrap{max-width:1180px;margin:auto;padding:0 1.4rem}
 section{padding:5.5rem 0;content-visibility:auto;contain-intrinsic-size:auto 600px}
 
-/* ===== REVEAL: visible by default, JS only enhances ===== */
-.reveal{opacity:1;transform:none}
-html.will-reveal .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
-html.will-reveal .reveal.visible{opacity:1;transform:none}
-
-/* NAV */
 nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{font-family:'Instrument Serif',serif;font-size:1.5rem;color:var(--fg)}
@@ -40,7 +34,6 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .cta:hover{filter:brightness(1.1);transform:translateY(-2px)}
 @media(max-width:760px){.nl{display:none}}
 
-/* HERO */
 .hero{padding:7rem 0 5rem;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-200px;top:-200px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(212,164,104,.14),transparent 65%);pointer-events:none}
 .kicker{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:.4rem 1rem;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:1.4rem}
@@ -50,22 +43,21 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .hero h1 span{color:var(--acc);font-style:italic}
 .hero p{max-width:52ch;color:var(--mut);font-size:1.15rem;margin:1.2rem 0 2rem}
 .hero .row{display:flex;gap:.8rem;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--acc);color:#141414;border:0;border-radius:10px;padding:.85rem 1.6rem;font-weight:700;cursor:pointer;transition:var(--tr);font-size:.95rem}
+.btn{display:inline-block;background:var(--acc);color:#141414;border:0;border-radius:10px;padding:.85rem 1.6rem;font-weight:700;cursor:pointer;transition:var(--tr);font-size:.95rem;text-decoration:none}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
 .btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
 
-/* SERVICES */
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
 .svc .c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;transition:var(--tr)}
 .svc .c:hover{transform:translateY(-5px);border-color:var(--acc)}
 .svc .c b{display:block;font-size:1.15rem;margin-bottom:.4rem;font-family:'Instrument Serif',serif;font-weight:400}
 .svc .c p{color:var(--mut);font-size:.92rem;margin:0}
 .svc .c i{font-style:normal;font-size:1.5rem;display:block;margin-bottom:.8rem}
+
 h2.sec{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:.6rem}
 .sub{color:var(--mut);max-width:56ch;margin-bottom:2.6rem}
 
-/* PORTFOLIO */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
 .proj{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:var(--tr);text-align:left;color:var(--fg);padding:0;font:inherit}
 .proj:hover{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 18px 40px rgba(0,0,0,.35)}
@@ -81,7 +73,6 @@ h2.sec{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:.6rem}
 .proj p{color:var(--mut);font-size:.88rem;margin:0}
 .proj .meta{margin-top:.8rem;font-size:.78rem;color:var(--mut);display:flex;gap:1rem}
 
-/* MODAL */
 .ov{position:fixed;inset:0;z-index:60;background:rgba(5,6,8,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s}
 .ov.on{opacity:1;pointer-events:auto}
 .mod{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);width:min(960px,100%);max-height:92vh;overflow:auto;transform:scale(.96);transition:transform .25s;position:relative}
@@ -97,14 +88,14 @@ h2.sec{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:.6rem}
 .shots{padding:1.2rem 1.6rem 1.8rem}
 .shots h4{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 .9rem;font-family:'Manrope',sans-serif;font-weight:800}
 .shots .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
-.shots .sg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;transition:var(--tr);background:var(--card)}
+.shots .sg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;transition:var(--tr)}
 .shots .sg img:hover{border-color:var(--acc);transform:scale(1.03)}
+
 .lb{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s}
 .lb.on{opacity:1;pointer-events:auto}
 .lb img{max-width:100%;max-height:88vh;border-radius:10px}
 .lb .x{background:rgba(255,255,255,.12)}
 
-/* PRICING */
 .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem;display:flex;flex-direction:column;transition:var(--tr)}
 .pc:hover{transform:translateY(-5px);border-color:var(--acc)}
@@ -118,7 +109,6 @@ h2.sec{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:.6rem}
 .pc li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
 .pc .note{font-size:.82rem;color:var(--mut);margin-top:.8rem}
 
-/* FOOTER */
 footer{background:#0a0b0e;border-top:1px solid var(--line);padding:4.5rem 0 2rem;margin-top:2rem}
 .fgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:start}
 .fleft h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:1rem}
@@ -134,6 +124,9 @@ footer{background:#0a0b0e;border-top:1px solid var(--line);padding:4.5rem 0 2rem
 .tg-qr p{color:var(--mut);font-size:.85rem;margin:0;max-width:22ch}
 .fbot{max-width:1180px;margin:3rem auto 0;padding-top:1.4rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;color:#6c6f76;font-size:.84rem}
 @media(max-width:760px){.fgrid{grid-template-columns:1fr}}
+
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -268,11 +261,12 @@ footer{background:#0a0b0e;border-top:1px solid var(--line);padding:4.5rem 0 2rem
 </div>
 
 <script>
-const $$=s=>[...document.querySelectorAll(s)];
-const BEIGE="Beige New Product Mockup Now Available Facebook Post.png";
-const S=t=>"Screenshot 2026-11-10 "+t+".png";
+const $$ = s => [...document.querySelectorAll(s)];
 
-const PROJECTS=[
+const BEIGE = "Beige New Product Mockup Now Available Facebook Post.png";
+const S = t => "Screenshot 2026-11-10 " + t + ".png";
+
+const PROJECTS = [
  {cat:"Landing Pages",title:"Campaign Landing Page",desc:"Conversion-focused landing page with a strong visual hierarchy and benefit-driven layout.",video:"landing page.mp4",cover:BEIGE,
   imgs:[S("192107"),S("192358"),S("192729"),S("192756"),S("193012"),S("193052"),S("193300"),S("193322"),S("193903"),S("194027"),S("194044"),S("194107")]},
  {cat:"Content & Blog",title:"Blog Posts & Care Guide",desc:"Editorial-style blog layout and a structured care-guide section for product education.",video:"care guide.mp4",cover:BEIGE,
@@ -291,50 +285,38 @@ const PROJECTS=[
   imgs:[S("220737"),S("220808"),S("220835"),S("220849")]}
 ];
 
-/* render grid — wrapped so a failure here can't blank the rest */
-try{
-  document.getElementById('grid').innerHTML=PROJECTS.map((p,i)=>`
-    <button class="proj reveal" data-i="${i}">
-      <div class="thumb"><img src="${p.cover}" alt="${p.title}" loading="lazy" onerror="this.style.opacity=0"><span class="play"><span>▶</span></span></div>
-      <div class="pb"><span class="cat">${p.cat}</span><h3>${p.title}</h3><p>${p.desc}</p>
-      <div class="meta"><span>🎬 Video</span><span>🖼 ${p.imgs.length} shots</span></div></div>
-    </button>`).join('');
-  $$('.proj').forEach(b=>b.onclick=()=>openProj(+b.dataset.i));
-}catch(e){console.warn('grid render failed',e);}
+const grid = document.getElementById('grid');
+grid.innerHTML = PROJECTS.map((p,i) => `
+  <button class="proj reveal" data-i="${i}">
+    <div class="thumb"><img src="${p.cover}" alt="${p.title}" loading="lazy"><span class="play"><span>▶</span></span></div>
+    <div class="pb"><span class="cat">${p.cat}</span><h3>${p.title}</h3><p>${p.desc}</p>
+    <div class="meta"><span>🎬 Video walkthrough</span><span>🖼 ${p.imgs.length} screenshots</span></div></div>
+  </button>`).join('');
 
-/* modal */
-const ov=document.getElementById('ov');
+$$('.proj').forEach(b => b.onclick = () => openProj(+b.dataset.i));
+
+const ov = document.getElementById('ov');
 function openProj(i){
-  const p=PROJECTS[i];
-  document.getElementById('vh').innerHTML=`<video src="${p.video}" controls playsinline preload="metadata" poster="${p.cover}"></video>`;
-  document.getElementById('mh').innerHTML=`<span class="cat">${p.cat}</span><h3>${p.title}</h3><p>${p.desc}</p>`;
-  document.getElementById('shots').innerHTML=`<h4>Screenshots</h4><div class="sg">${p.imgs.map(s=>`<img src="${s}" alt="${p.title}" loading="lazy" onerror="this.style.opacity=0">`).join('')}</div>`;
-  $$('#shots .sg img').forEach(im=>im.onclick=()=>{document.getElementById('lbimg').src=im.src;document.getElementById('lb').classList.add('on')});
-  ov.classList.add('on');document.body.style.overflow='hidden';
+  const p = PROJECTS[i];
+  document.getElementById('vh').innerHTML = `<video src="${p.video}" controls playsinline preload="metadata" poster="${p.cover}"></video>`;
+  document.getElementById('mh').innerHTML = `<span class="cat">${p.cat}</span><h3>${p.title}</h3><p>${p.desc}</p>`;
+  document.getElementById('shots').innerHTML = `<h4>Screenshots</h4><div class="sg">${p.imgs.map(s => `<img src="${s}" alt="${p.title} screenshot" loading="lazy">`).join('')}</div>`;
+  $$('#shots .sg img').forEach(im => im.onclick = () => { document.getElementById('lbimg').src = im.src; document.getElementById('lb').classList.add('on'); });
+  ov.classList.add('on');
+  document.body.style.overflow = 'hidden';
 }
-function closeOv(){ov.classList.remove('on');document.body.style.overflow='';const v=ov.querySelector('video');if(v)v.pause()}
-document.getElementById('ovx').onclick=closeOv;
-ov.onclick=e=>{if(e.target===ov)closeOv()};
+function closeOv(){ ov.classList.remove('on'); document.body.style.overflow = ''; const v = ov.querySelector('video'); if(v) v.pause(); }
+document.getElementById('ovx').onclick = closeOv;
+ov.onclick = e => { if(e.target === ov) closeOv(); };
 
-/* lightbox */
-const lb=document.getElementById('lb');
-document.getElementById('lbx').onclick=()=>lb.classList.remove('on');
-lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeOv();lb.classList.remove('on')}});
+const lb = document.getElementById('lb');
+document.getElementById('lbx').onclick = () => lb.classList.remove('on');
+lb.onclick = e => { if(e.target === lb) lb.classList.remove('on'); };
+addEventListener('keydown', e => { if(e.key === 'Escape'){ closeOv(); lb.classList.remove('on'); } });
 
-/* reveal — enhancement only, with full fallback so page is NEVER blank */
-try{
-  const els=$$('.reveal');
-  if('IntersectionObserver' in window){
-    document.documentElement.classList.add('will-reveal');
-    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
-    els.forEach(el=>io.observe(el));
-  }else{
-    els.forEach(el=>el.classList.add('visible'));
-  }
-}catch(e){
-  document.documentElement.classList.remove('will-reveal');
-}
+const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); } }), { threshold:.08, rootMargin:'0px 0px -40px 0px' });
+$$('.reveal').forEach(el => io.observe(el));
 </script>
+
 </body>
 </html>
