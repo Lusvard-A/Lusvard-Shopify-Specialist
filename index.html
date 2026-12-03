@@ -6,141 +6,116 @@
 <title>Lusvard Arakelyan — Shopify Developer & E-commerce Specialist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#090a0d;
-  --tile:#12141a;
-  --tile-hi:#171a22;
-  --line:#222631;
-  --fg:#f3f4f6;
-  --mut:#9ca3af;
-  --acc:#38bdf8;
-  --acc2:#818cf8;
-  --r:22px;
-  --tr:all .3s cubic-bezier(.22,1,.36,1);
+  --bg:#0d0e11;
+  --panel:#13151a;
+  --card:#181b22;
+  --line:#252933;
+  --fg:#f1efe9;
+  --mut:#949aa6;
+  --acc:#e0a96d;
+  --r:18px;
+  --tr:all .3s ease;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;font:15.5px/1.6 'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:0}
+html{scroll-behavior:smooth}
+body{margin:0;font:15.5px/1.65 'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.08;margin:0}
 a{color:var(--acc);text-decoration:none}
 img,video{display:block;max-width:100%}
-.wrap{max-width:1220px;margin:auto;padding:0 1.4rem}
 
-/* NAV */
-nav{position:sticky;top:0;z-index:40;background:rgba(9,10,13,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;color:var(--fg)}
-.logo span{color:var(--acc)}
-.nl{display:flex;gap:1.8rem}
-.nl a{color:var(--mut);font-size:.88rem;font-weight:500;transition:var(--tr)}
-.nl a:hover{color:var(--fg)}
-.cta{background:var(--fg);color:#090a0d;border-radius:10px;padding:.55rem 1.15rem;font-weight:600;font-size:.86rem;transition:var(--tr)}
-.cta:hover{background:var(--acc);color:#090a0d}
-@media(max-width:760px){.nl{display:none}}
+.shell{max-width:1340px;margin:auto;display:grid;grid-template-columns:360px 1fr;min-height:100vh}
+@media(max-width:980px){.shell{grid-template-columns:1fr}}
 
-/* BENTO HERO */
-.bento-hero{padding:2.2rem 0 4rem}
-.bento-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
-.tile{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:2rem;position:relative;overflow:hidden}
-.t-intro{grid-column:span 8;display:flex;flex-direction:column;justify-content:space-between}
-.t-photo{grid-column:span 4;padding:0;min-height:360px}
-.t-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
-.t-stat{grid-column:span 4;padding:1.5rem 1.8rem}
-@media(max-width:940px){
-  .t-intro{grid-column:span 12}
-  .t-photo{grid-column:span 12;max-height:420px}
-  .t-stat{grid-column:span 12}
-}
+/* PINNED LEFT SIDEBAR */
+aside{position:sticky;top:0;height:100vh;padding:2.5rem 2rem;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto}
+@media(max-width:980px){aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}}
 
-.badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:var(--acc);padding:.35rem .9rem;border-radius:99px;font-size:.76rem;font-weight:600;width:fit-content;margin-bottom:1.4rem}
-.badge .dot{width:7px;height:7px;border-radius:50%;background:#4ade80}
-.t-intro h1{font-size:clamp(2.4rem,4.5vw,3.9rem);line-height:1.05;margin-bottom:1.1rem}
-.t-intro h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.t-intro p{color:var(--mut);max-width:54ch;margin:0 0 1.8rem;font-size:1.02rem}
-.t-intro p strong{color:var(--fg)}
-.btns{display:flex;gap:.75rem;flex-wrap:wrap}
-.btn{background:var(--acc);color:#090a0d;padding:.8rem 1.45rem;border-radius:11px;font-weight:600;font-size:.9rem;transition:var(--tr);display:inline-flex;align-items:center;gap:.4rem}
-.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
-.btn.ghost{background:var(--tile-hi);color:var(--fg);border:1px solid var(--line)}
+.profile-top{display:flex;flex-direction:column;gap:1.1rem}
+.avatar{width:112px;height:112px;border-radius:24px;overflow:hidden;border:2px solid var(--acc);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.status{display:inline-flex;align-items:center;gap:.45rem;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--acc)}
+.status i{width:7px;height:7px;border-radius:50%;background:#57c26e;display:block}
+aside h1{font-size:2.35rem}
+aside h1 span{color:var(--acc);font-style:italic}
+aside .bio{color:var(--mut);font-size:.9rem;margin:0;line-height:1.6}
+
+.side-nav{display:flex;flex-direction:column;gap:.4rem;margin:1.5rem 0}
+.side-nav a{color:var(--mut);font-weight:600;font-size:.9rem;padding:.45rem .7rem;border-radius:10px;transition:var(--tr)}
+.side-nav a:hover{color:var(--fg);background:var(--card)}
+
+.side-cta{display:flex;flex-direction:column;gap:.6rem}
+.btn{display:flex;align-items:center;justify-content:center;gap:.5rem;background:var(--acc);color:#111;padding:.82rem 1.2rem;border-radius:11px;font-weight:700;font-size:.9rem;transition:var(--tr)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--card);color:var(--fg);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--acc)}
 
-.t-stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.45rem;margin-bottom:.25rem}
-.t-stat span{color:var(--mut);font-size:.88rem}
+/* RIGHT CONTENT FEED */
+main{padding:3.5rem clamp(1.5rem,4vw,4rem) 4rem}
+section{padding-bottom:5rem;margin-bottom:5rem;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0;margin-bottom:2rem}
+h2.sec{font-size:clamp(2.2rem,4vw,3.1rem);margin-bottom:.5rem}
+.sub{color:var(--mut);max-width:56ch;margin:0 0 2.2rem}
 
-/* SECTION HEAD */
-section{padding:4.5rem 0}
-.sh{margin-bottom:2.2rem}
-.sh h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:.4rem}
-.sh p{color:var(--mut);margin:0;max-width:56ch}
+/* SERVICES */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem}
+.sc b{display:block;font-family:'Instrument Serif',serif;font-size:1.4rem;margin-bottom:.35rem;color:var(--acc)}
+.sc p{color:var(--mut);font-size:.9rem;margin:0}
 
-/* SERVICES BENTO */
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
-.svc-card{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:1.7rem;transition:var(--tr)}
-.svc-card:hover{border-color:var(--acc);transform:translateY(-4px)}
-.svc-card .tag{font-size:.74rem;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.7rem;display:block}
-.svc-card h3{font-size:1.3rem;margin-bottom:.45rem}
-.svc-card p{color:var(--mut);font-size:.9rem;margin:0}
+/* HORIZONTAL PROJECT CARDS */
+.filters{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.fbtn{background:var(--card);border:1px solid var(--line);color:var(--mut);padding:.45rem .95rem;border-radius:99px;font:600 .8rem 'Manrope',sans-serif;cursor:pointer;transition:var(--tr)}
+.fbtn.active{background:var(--acc);color:#111;border-color:var(--acc)}
 
-/* PORTFOLIO WITH BROWSER MOCKUP FRAME */
-.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
-.fbtn{background:var(--tile);border:1px solid var(--line);color:var(--mut);padding:.45rem 1rem;border-radius:10px;font:600 .82rem 'Inter',sans-serif;cursor:pointer;transition:var(--tr)}
-.fbtn.active,.fbtn:hover{border-color:var(--acc);color:var(--fg)}
-.fbtn.active{background:rgba(56,189,248,.14);color:var(--acc)}
-
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.25rem}
-.pcard{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:var(--tr);text-align:left;color:var(--fg);padding:0;font:inherit;display:flex;flex-direction:column}
-.pcard:hover{border-color:var(--acc);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.45)}
-.browser-bar{background:#181b23;padding:.55rem .85rem;display:flex;align-items:center;gap:.4rem;border-bottom:1px solid var(--line)}
-.browser-bar i{width:9px;height:9px;border-radius:50%;background:#323846;display:block}
-.browser-bar span{margin-left:auto;font-size:.7rem;color:var(--mut);font-weight:600}
-.pthumb{height:205px;overflow:hidden;position:relative;background:#090a0d}
-.pthumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.pcard:hover .pthumb img{transform:scale(1.05)}
-.pplay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(9,10,13,.3)}
-.pplay span{width:46px;height:46px;border-radius:12px;background:rgba(18,20,26,.85);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;color:#fff;transition:var(--tr)}
-.pcard:hover .pplay span{background:var(--acc);color:#090a0d;border-color:var(--acc)}
-.pbody{padding:1.3rem 1.4rem;flex:1;display:flex;flex-direction:column}
-.pbody h3{font-size:1.3rem;margin-bottom:.35rem}
-.pbody p{color:var(--mut);font-size:.88rem;margin:0;flex:1}
-.pmeta{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:.78rem;color:var(--mut)}
+.feed{display:flex;flex-direction:column;gap:1.25rem}
+.hcard{display:grid;grid-template-columns:310px 1fr;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:var(--tr);text-align:left;color:var(--fg);padding:0;font:inherit}
+.hcard:hover{border-color:var(--acc);transform:translateX(6px)}
+@media(max-width:720px){.hcard{grid-template-columns:1fr}}
+.hthumb{height:210px;position:relative;overflow:hidden;background:#090a0d}
+.hthumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.hcard:hover .hthumb img{transform:scale(1.05)}
+.hplay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.3)}
+.hplay span{width:46px;height:46px;border-radius:50%;background:rgba(13,14,17,.8);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;color:#fff;padding-left:3px}
+.hcard:hover .hplay span{background:var(--acc);color:#111;border-color:var(--acc)}
+.hbody{padding:1.4rem 1.6rem;display:flex;flex-direction:column;justify-content:center}
+.hbody .cat{font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--acc);margin-bottom:.3rem}
+.hbody h3{font-size:1.6rem;margin-bottom:.4rem}
+.hbody p{color:var(--mut);font-size:.9rem;margin:0 0 1rem}
+.hmeta{font-size:.8rem;color:var(--mut);display:flex;gap:1.2rem}
 
 /* PRICING */
-.pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
-.prc{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:1.9rem;display:flex;flex-direction:column}
-.prc.hot{border-color:var(--acc);background:linear-gradient(180deg,rgba(56,189,248,.08),var(--tile))}
-.prc .lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin-bottom:.5rem}
-.prc h3{font-size:1.45rem;margin-bottom:.3rem}
-.prc .amt{font-family:'Space Grotesk',sans-serif;font-size:2.3rem;font-weight:700;margin:.3rem 0 1rem}
-.prc .amt small{font-size:.95rem;font-weight:400;color:var(--mut)}
-.prc ul{list-style:none;padding:0;margin:0 0 1.5rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
-.prc li{color:var(--mut);font-size:.9rem;padding-left:1.3rem;position:relative}
-.prc li::before{content:"→";position:absolute;left:0;color:var(--acc)}
-.prc .note{font-size:.82rem;color:var(--mut);margin-top:auto;padding-top:.8rem;border-top:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.7rem;display:flex;flex-direction:column}
+.pc.hot{border-color:var(--acc)}
+.pc .tag{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:.5rem}
+.pc h3{font-size:1.5rem}
+.pc .amt{font-family:'Instrument Serif',serif;font-size:2.3rem;margin:.3rem 0 .8rem}
+.pc .amt small{font-size:.95rem;color:var(--mut);font-family:'Manrope',sans-serif}
+.pc ul{list-style:none;padding:0;margin:0 0 1.4rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.pc li{color:var(--mut);font-size:.88rem;padding-left:1.2rem;position:relative}
+.pc li::before{content:"✓";position:absolute;left:0;color:var(--acc)}
+.pc .note{font-size:.8rem;color:var(--mut);margin-top:auto}
 
-/* FOOTER */
-footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);margin-top:2rem}
-.fbox{background:var(--tile);border:1px solid var(--line);border-radius:26px;padding:2.8rem;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem}
-@media(max-width:840px){.fbox{grid-template-columns:1fr;padding:1.8rem}}
-.fbox h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:.8rem}
-.fbox p{color:var(--mut);margin-bottom:1.6rem}
-.flinks{display:flex;flex-direction:column;gap:.75rem}
-.flink{display:flex;align-items:center;gap:.9rem;padding:.7rem .9rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;color:var(--fg);font-weight:600;font-size:.92rem;transition:var(--tr)}
-.flink:hover{border-color:var(--acc);color:var(--acc)}
-.flink .ic{width:38px;height:38px;border-radius:10px;background:var(--tile);display:grid;place-items:center;flex:none}
-.flink small{display:block;color:var(--mut);font-weight:400;font-size:.78rem}
-.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-top:2rem;color:var(--mut);font-size:.82rem}
+/* CONNECT FOOTER */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.85rem}
+.crow{display:flex;align-items:center;gap:.85rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;color:var(--fg);font-weight:600;font-size:.9rem;transition:var(--tr)}
+.crow:hover{border-color:var(--acc);color:var(--acc)}
+.crow .ic{width:38px;height:38px;border-radius:10px;background:var(--panel);display:grid;place-items:center;flex:none}
+.crow small{display:block;color:var(--mut);font-weight:400;font-size:.76rem}
+.copy{margin-top:3rem;color:var(--mut);font-size:.82rem}
 
 /* MODAL & LIGHTBOX */
 .ov{position:fixed;inset:0;z-index:60;background:rgba(5,6,8,.85);backdrop-filter:blur(8px);display:grid;place-items:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s}
 .ov.on{opacity:1;pointer-events:auto}
-.mod{background:var(--tile);border:1px solid var(--line);border-radius:20px;width:min(960px,100%);max-height:92vh;overflow:auto;position:relative}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:20px;width:min(960px,100%);max-height:92vh;overflow:auto;position:relative}
 .mod video{width:100%;max-height:56vh;background:#000}
 .mh{padding:1.4rem 1.7rem .4rem}
-.mh h3{font-size:1.7rem;margin:.25rem 0}
+.mh h3{font-size:1.9rem;margin:.25rem 0}
 .mh p{color:var(--mut);margin:0}
-.x{position:absolute;top:.8rem;right:.8rem;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:#fff;cursor:pointer;z-index:5}
+.x{position:absolute;top:.8rem;right:.8rem;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:#fff;cursor:pointer;z-index:5}
 .shots{padding:1.2rem 1.7rem 1.8rem}
 .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.75rem}
 .sg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
@@ -151,133 +126,108 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);margin-top:2rem}
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a href="#" class="logo">Lusvard<span>.dev</span></a>
-    <div class="nl">
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact">Connect</a>
+<div class="shell">
+  <aside>
+    <div class="profile-top">
+      <div class="avatar"><img src="5444cfaa-a8fe-4929-b79b-fea03690e0d2.jpg" alt="Lusvard Arakelyan"></div>
+      <div class="status"><i></i> Available for work</div>
+      <h1>Hey, I’m Lusvard —<br><span>Shopify developer.</span></h1>
+      <p class="bio">I build fast, mobile-first Shopify stores, custom Liquid sections, and high-converting landing pages. Clean code, fixed pricing. Yerevan → worldwide.</p>
     </div>
-    <a class="cta" href="#contact">Connect</a>
-  </div>
-</nav>
 
-<header class="bento-hero">
-  <div class="wrap bento-grid">
-    <div class="tile t-intro">
-      <div>
-        <div class="badge"><span class="dot"></span> Available for Shopify Projects</div>
-        <h1>Hey, I’m Lusvard —<br><span>Shopify developer.</span></h1>
-        <p>I help brands build and refine storefronts that actually convert. From custom Liquid sections and high-converting landing pages to full theme setups — I focus on <strong>clean code, fast load times, and effortless mobile shopping</strong>. Based in Yerevan, working worldwide.</p>
-      </div>
-      <div class="btns">
-        <a class="btn" href="#work">Explore my work</a>
-        <a class="btn ghost" href="#contact">Connect</a>
-        <a class="btn ghost" href="mailto:arakelyanlusvard@gmail.com">Email me</a>
-      </div>
+    <nav class="side-nav">
+      <a href="#work">01. Selected Work</a>
+      <a href="#services">02. Services</a>
+      <a href="#pricing">03. Pricing</a>
+      <a href="#contact">04. Connect</a>
+    </nav>
+
+    <div class="side-cta">
+      <a class="btn" href="#contact">Connect with me</a>
+      <a class="btn ghost" href="mailto:arakelyanlusvard@gmail.com">Email me</a>
     </div>
-    <div class="tile t-photo">
-      <img src="5444cfaa-a8fe-4929-b79b-fea03690e0d2.jpg" alt="Lusvard Arakelyan">
-    </div>
-    <div class="tile t-stat"><b>Custom Liquid</b><span>Hand-coded, editable theme sections built to your exact design.</span></div>
-    <div class="tile t-stat"><b>Mobile-First UX</b><span>Fast load times and friction-free checkout flows.</span></div>
-    <div class="tile t-stat"><b>Fixed Pricing</b><span>Clear deliverables and timeline before we start.</span></div>
-  </div>
-</header>
+  </aside>
 
-<section id="services">
-  <div class="wrap">
-    <div class="sh"><h2>What I do</h2><p>Everything a modern Shopify store needs to launch cleanly, look cohesive, and convert traffic.</p></div>
-    <div class="svc-grid">
-      <div class="svc-card"><span class="tag">01 / Themes</span><h3>Shopify Themes</h3><p>End-to-end theme setup and tailoring — JSON templates, presets, navigation, and brand styling.</p></div>
-      <div class="svc-card"><span class="tag">02 / Liquid</span><h3>Custom Liquid Sections</h3><p>Hand-coded sections built from your Figma or reference, with intuitive settings in the theme editor.</p></div>
-      <div class="svc-card"><span class="tag">03 / Conversion</span><h3>Landing Pages</h3><p>Campaign and product launch pages engineered for clarity, trust, and higher conversion rates.</p></div>
-      <div class="svc-card"><span class="tag">04 / Optimization</span><h3>UI / UX &amp; CRO</h3><p>Product pages, size charts, slide-out carts, and micro-interactions tuned to remove buying friction.</p></div>
-    </div>
-  </div>
-</section>
+  <main>
+    <section id="work">
+      <h2 class="sec">Selected work</h2>
+      <p class="sub">Real storefront builds, custom sections, and page templates. Click any project to watch the walkthrough and inspect screenshots.</p>
+      <div class="filters" id="filters"></div>
+      <div class="feed" id="grid"></div>
+    </section>
 
-<section id="work">
-  <div class="wrap">
-    <div class="sh"><h2>Selected work</h2><p>Real storefront builds, custom sections, and page templates. Click any browser card to watch the walkthrough and inspect screenshots.</p></div>
-    <div class="filters" id="filters"></div>
-    <div class="pgrid" id="grid"></div>
-  </div>
-</section>
-
-<section id="pricing">
-  <div class="wrap">
-    <div class="sh"><h2>Transparent pricing</h2><p>Simple, fixed rates so you know the exact investment before we write a single line of Liquid.</p></div>
-    <div class="pr-grid">
-      <div class="prc hot">
-        <div class="lbl">Most popular</div>
-        <h3>Simple Shopify Store</h3>
-        <div class="amt">$850 – $1,000</div>
-        <ul>
-          <li>Theme setup tailored to your brand identity</li>
-          <li>Core pages: Home, About, Contact &amp; policies</li>
-          <li>Product &amp; collection architecture</li>
-          <li>Payment, shipping &amp; tax configuration</li>
-          <li>Mobile optimization + speed check</li>
-          <li>Full handover so you can manage it easily</li>
-        </ul>
-        <a class="btn" href="mailto:arakelyanlusvard@gmail.com?subject=Simple%20Shopify%20Store">Start a store build</a>
+    <section id="services">
+      <h2 class="sec">What I do</h2>
+      <p class="sub">Everything a modern Shopify store needs to launch cleanly, look cohesive, and convert traffic.</p>
+      <div class="svc">
+        <div class="sc"><b>Shopify Themes</b><p>Full theme setup and customization — JSON templates, presets, navigation, and brand styling.</p></div>
+        <div class="sc"><b>Custom Liquid Sections</b><p>Hand-coded sections built to your design, fully editable in the Shopify theme editor.</p></div>
+        <div class="sc"><b>Landing Pages</b><p>Campaign and product pages built for conversion — clear hierarchy, fast, mobile-first.</p></div>
+        <div class="sc"><b>UI / UX &amp; CRO</b><p>Product pages, size charts, slide-out carts, and micro-interactions tuned to reduce friction.</p></div>
       </div>
-      <div class="prc">
-        <div class="lbl">Add-ons</div>
-        <h3>Extra Pages &amp; Sections</h3>
-        <div class="amt">$100 <small>/ each</small></div>
-        <ul>
-          <li>Custom page templates (FAQ, care guide, brand story)</li>
-          <li>Custom Liquid section built to your design</li>
-          <li>Interactive size charts, sliders &amp; drawers</li>
-          <li>Multilingual content blocks (EN / IT / HY / RU)</li>
-        </ul>
-        <p class="note">Available standalone or added to a full store build.</p>
-      </div>
-      <div class="prc">
-        <div class="lbl">Custom Scope</div>
-        <h3>Fixes, Speed &amp; CRO</h3>
-        <div class="amt">Fixed Quote</div>
-        <ul>
-          <li>Core Web Vitals &amp; storefront speed cleanup</li>
-          <li>CRO audit of your product &amp; collection pages</li>
-          <li>Third-party app &amp; script integrations</li>
-          <li>Ongoing retainer or task-based support</li>
-        </ul>
-        <p class="note">Message me the details — I'll reply with a clear fixed quote within 24 hours.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<footer id="contact">
-  <div class="wrap">
-    <div class="fbox">
-      <div>
-        <h2>Connect with me.</h2>
-        <p>Whether you're launching a new Shopify brand from scratch or need custom Liquid sections and speed improvements on an existing store, send me a quick note. I usually reply within a few hours.</p>
-        <div class="btns">
-          <a class="btn" href="https://t.me/Lusvard_Arakelyan" target="_blank" rel="noopener">Telegram @Lusvard_Arakelyan</a>
-          <a class="btn ghost" href="mailto:arakelyanlusvard@gmail.com">arakelyanlusvard@gmail.com</a>
+    <section id="pricing">
+      <h2 class="sec">Pricing</h2>
+      <p class="sub">Simple, fixed prices. No hourly surprises — you know the number before we start.</p>
+      <div class="pgrid">
+        <div class="pc hot">
+          <div class="tag">Most popular</div>
+          <h3>Simple Shopify Store</h3>
+          <div class="amt">$850 – $1,000</div>
+          <ul>
+            <li>Theme setup tailored to your brand</li>
+            <li>Home, About, Contact &amp; policies</li>
+            <li>Product &amp; collection setup</li>
+            <li>Payment, shipping &amp; tax setup</li>
+            <li>Mobile optimization + speed check</li>
+          </ul>
+          <a class="btn" href="mailto:arakelyanlusvard@gmail.com?subject=Simple%20Shopify%20Store">Start this</a>
+        </div>
+        <div class="pc">
+          <div class="tag">Add-ons</div>
+          <h3>Extra Pages &amp; Sections</h3>
+          <div class="amt">$100 <small>/ each</small></div>
+          <ul>
+            <li>Additional pages (FAQ, care guide, story)</li>
+            <li>Custom Liquid section built to design</li>
+            <li>Size charts, sliders, popups</li>
+            <li>Multilingual blocks (EN / IT / HY / RU)</li>
+          </ul>
+          <p class="note">Added on top of the base store price.</p>
+        </div>
+        <div class="pc">
+          <div class="tag">Other</div>
+          <h3>Fixes &amp; Extras</h3>
+          <div class="amt">Fixed Quote</div>
+          <ul>
+            <li>Speed / Core Web Vitals optimization</li>
+            <li>CRO audit of your existing store</li>
+            <li>App integrations &amp; API work</li>
+            <li>Ongoing monthly support</li>
+          </ul>
+          <p class="note">Reply with a fair fixed price within 24 hours.</p>
         </div>
       </div>
-      <div class="flinks">
-        <a class="flink" href="https://t.me/Lusvard_Arakelyan" target="_blank" rel="noopener">
+    </section>
+
+    <footer id="contact">
+      <h2 class="sec">Connect with me.</h2>
+      <p class="sub">Whether you're launching a new Shopify brand or need custom Liquid sections, reach out directly.</p>
+      <div class="cgrid">
+        <a class="crow" href="https://t.me/Lusvard_Arakelyan" target="_blank" rel="noopener">
           <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.74 3.98-1.73 6.64-2.87 7.97-3.43 3.8-1.58 4.59-1.85 5.1-1.86.11 0 .37.03.53.17.14.12.18.28.2.45-.01.06.01.24 0 .38z"/></svg></span>
-          <span>@Lusvard_Arakelyan<small>Telegram — direct &amp; fastest response</small></span>
+          <span>@Lusvard_Arakelyan<small>Telegram</small></span>
         </a>
-        <a class="flink" href="mailto:arakelyanlusvard@gmail.com"><span class="ic">✉️</span><span>arakelyanlusvard@gmail.com<small>Email — send project briefs or store links</small></span></a>
-        <a class="flink" href="https://www.linkedin.com/in/lusvard/" target="_blank" rel="noopener"><span class="ic">in</span><span>LinkedIn<small>linkedin.com/in/lusvard</small></span></a>
-        <a class="flink" href="https://www.upwork.com/freelancers/~01661c751ca5ed8c4e" target="_blank" rel="noopener"><span class="ic">U</span><span>Upwork<small>Hire safely with milestone protection</small></span></a>
-        <a class="flink" href="https://github.com/Lusvard-A" target="_blank" rel="noopener"><span class="ic">⌥</span><span>GitHub<small>github.com/Lusvard-A</small></span></a>
+        <a class="crow" href="mailto:arakelyanlusvard@gmail.com"><span class="ic">✉️</span><span>Email<small>arakelyanlusvard@gmail.com</small></span></a>
+        <a class="crow" href="https://www.linkedin.com/in/lusvard/" target="_blank" rel="noopener"><span class="ic">in</span><span>LinkedIn<small>linkedin.com/in/lusvard</small></span></a>
+        <a class="crow" href="https://www.upwork.com/freelancers/~01661c751ca5ed8c4e" target="_blank" rel="noopener"><span class="ic">U</span><span>Upwork<small>Milestone protection</small></span></a>
+        <a class="crow" href="https://github.com/Lusvard-A" target="_blank" rel="noopener"><span class="ic">⌥</span><span>GitHub<small>github.com/Lusvard-A</small></span></a>
       </div>
-    </div>
-    <div class="fbot"><span>© 2026 Lusvard Arakelyan</span><span>Shopify Developer · Yerevan, Armenia</span></div>
-  </div>
-</footer>
+      <div class="copy">© 2026 Lusvard Arakelyan · Shopify Developer · Yerevan, Armenia</div>
+    </footer>
+  </main>
+</div>
 
 <div class="ov" id="ov"><div class="mod"><button class="x" id="ovx">✕</button><div id="vh"></div><div class="mh" id="mh"></div><div class="shots" id="shots"></div></div></div>
 <div class="lb" id="lb"><button class="x" id="lbx">✕</button><img id="lbimg" src="" alt="Screenshot"></div>
@@ -305,9 +255,9 @@ function renderGrid(){
   const list=activeCat==="All"?PROJECTS:PROJECTS.filter(p=>p.cat===activeCat);
   document.getElementById('grid').innerHTML=list.map(p=>{
     const idx=PROJECTS.indexOf(p);
-    return `<button class="pcard" data-i="${idx}"><div class="browser-bar"><i></i><i></i><i></i><span>${p.cat}</span></div><div class="pthumb"><img src="${p.cover}" alt="${p.title}" loading="lazy"><span class="pplay"><span>▶</span></span></div><div class="pbody"><h3>${p.title}</h3><p>${p.desc}</p><div class="pmeta"><span>🎬 Walkthrough</span><span>🖼 ${p.imgs.length} shots</span></div></div></button>`;
+    return `<button class="hcard" data-i="${idx}"><div class="hthumb"><img src="${p.cover}" alt="${p.title}" loading="lazy"><span class="hplay"><span>▶</span></span></div><div class="hbody"><span class="cat">${p.cat}</span><h3>${p.title}</h3><p>${p.desc}</p><div class="hmeta"><span>🎬 Video</span><span>🖼 ${p.imgs.length} screenshots</span></div></div></button>`;
   }).join('');
-  $$('.pcard').forEach(b=>b.onclick=()=>openProj(+b.dataset.i));
+  $$('.hcard').forEach(b=>b.onclick=()=>openProj(+b.dataset.i));
 }
 renderFilters();renderGrid();
 const ov=document.getElementById('ov'),lb=document.getElementById('lb');
