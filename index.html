@@ -3,143 +3,322 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lusvard Arakelyan — Shopify Developer & E-commerce Specialist</title>
+<title>Lusvard Arakelyan — Shopify Developer &amp; E-commerce Specialist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f8fafc;
+  --bg:#f3f6fb;
   --tile:#ffffff;
-  --tile-hi:#f1f5f9;
-  --line:#e2e8f0;
+  --tile-hi:#eef3fa;
+  --line:#dbe4f0;
   --fg:#0f172a;
   --mut:#475569;
-  --acc:#0f4c81;
-  --acc2:#1e3a8a;
-  --r:8px;
-  --tr:all .25s ease;
+  --acc:#1d4ed8;
+  --acc-dark:#1e3a8a;
+  --acc-soft:#eff6ff;
+  --teal:#0d9488;
+  --teal-soft:#f0fdfa;
+  --amber:#d97706;
+  --amber-soft:#fffbeb;
+  --r:12px;
+  --tr:all .22s ease;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;font:15.5px/1.65 'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.025em;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{
+  margin:0;
+  font:15.5px/1.6 'Inter','Noto Sans Armenian',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.modal-open{overflow:hidden}
+h1,h2,h3{font-family:'Space Grotesk','Noto Sans Armenian',sans-serif;letter-spacing:-.02em;margin:0}
 a{color:var(--acc);text-decoration:none}
 img,video{display:block;max-width:100%}
-.wrap{max-width:1200px;margin:auto;padding:0 1.5rem}
+.wrap{max-width:1160px;margin:auto;padding:0 1.25rem}
 
 /* NAV */
-nav{position:sticky;top:0;z-index:40;background:rgba(248,250,252,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;color:var(--fg)}
+nav{
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:.75rem;flex-wrap:wrap;padding-block:.45rem}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;color:var(--fg);white-space:nowrap}
 .logo span{color:var(--acc)}
-.nl{display:flex;gap:1.8rem}
-.nl a{color:var(--mut);font-size:.88rem;font-weight:500;transition:var(--tr)}
-.nl a:hover{color:var(--fg)}
-.cta{background:var(--acc);color:#ffffff;border-radius:var(--r);padding:.55rem 1.15rem;font-weight:600;font-size:.86rem;transition:var(--tr)}
-.cta:hover{background:#0b3961;color:#ffffff}
-@media(max-width:760px){.nl{display:none}}
+.nl{display:flex;gap:1.5rem}
+.nl a{color:var(--mut);font-size:.87rem;font-weight:600;transition:var(--tr)}
+.nl a:hover{color:var(--acc)}
+.nav-right{display:flex;align-items:center;gap:.55rem}
 
-/* HERO */
-.hero{padding:3.5rem 0 4rem;border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center}
-.hero-card{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:2.5rem;box-shadow:0 4px 20px rgba(15,23,42,.04)}
-.hero-photo{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 20px rgba(15,23,42,.04)}
-.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top}
-@media(max-width:920px){
-  .hero-grid{grid-template-columns:1fr;gap:2rem}
-  .hero-photo{max-width:400px}
+/* LANGUAGE SWITCHER */
+.lang-sw{
+  display:inline-flex;background:var(--tile-hi);border:1px solid var(--line);
+  border-radius:8px;padding:2px;gap:2px;
+}
+.lbtn{
+  border:none;background:transparent;color:var(--mut);font:700 .76rem 'Inter',sans-serif;
+  padding:.34rem .55rem;border-radius:6px;cursor:pointer;transition:var(--tr);
+}
+.lbtn:hover{color:var(--fg)}
+.lbtn.active{background:var(--acc);color:#fff;box-shadow:0 2px 6px rgba(29,78,216,.28)}
+
+.cta{
+  background:linear-gradient(135deg,var(--acc),#2563eb);color:#fff;border-radius:8px;
+  padding:.5rem 1rem;font-weight:600;font-size:.84rem;transition:var(--tr);white-space:nowrap;
+}
+.cta:hover{background:var(--acc-dark);color:#fff}
+@media(max-width:840px){.nl{display:none}}
+@media(max-width:460px){.cta{display:none}}
+
+/* HERO — SINGLE UNIFIED BOX FOR TEXT + PHOTO */
+.hero{
+  padding:2.25rem 0 2.75rem;
+  background:radial-gradient(circle at 85% 15%,rgba(13,148,136,.10),transparent 42%),
+             radial-gradient(circle at 12% 10%,rgba(29,78,216,.10),transparent 45%),
+             var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.hero-single-box{
+  background:var(--tile);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 12px 34px rgba(15,23,42,.06);
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  overflow:hidden;
+  position:relative;
+}
+.hero-single-box::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--acc),var(--teal),var(--amber));
+}
+.hero-copy{
+  padding:2.4rem 2.4rem 2.4rem 2.5rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hero-media{
+  position:relative;
+  background:linear-gradient(160deg,#dbeafe 0%,#ccfbf1 100%);
+  border-left:1px solid var(--line);
+  min-height:360px;
+}
+.hero-media img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+}
+@media(max-width:860px){
+  .hero-single-box{grid-template-columns:1fr}
+  .hero-media{
+    order:-1;
+    border-left:none;
+    border-bottom:1px solid var(--line);
+    max-height:360px;
+  }
+  .hero-media img{aspect-ratio:4/3;max-height:360px}
+  .hero-copy{padding:1.65rem 1.35rem 1.85rem}
 }
 
-.badge{display:inline-flex;align-items:center;gap:.5rem;background:#e8f1f8;border:1px solid #c5d9ea;color:var(--acc);padding:.32rem .8rem;border-radius:6px;font-size:.76rem;font-weight:600;width:fit-content;margin-bottom:1.25rem}
-.badge .dot{width:7px;height:7px;border-radius:50%;background:#16a34a}
-.hero-card h1{font-size:clamp(2.3rem,4.2vw,3.6rem);line-height:1.1;margin-bottom:1rem}
-.hero-card h1 span{color:var(--acc)}
-.hero-card p{color:var(--mut);max-width:56ch;margin:0 0 1.75rem;font-size:1rem}
-.hero-card p strong{color:var(--fg)}
-.btns{display:flex;gap:.75rem;flex-wrap:wrap}
-.btn{background:var(--acc);color:#ffffff;padding:.78rem 1.4rem;border-radius:var(--r);font-weight:600;font-size:.9rem;transition:var(--tr);display:inline-flex;align-items:center;gap:.4rem}
-.btn:hover{background:#0b3961;transform:translateY(-1px)}
-.btn.ghost{background:var(--tile-hi);color:var(--fg);border:1px solid var(--line)}
-.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--acc-soft);border:1px solid #bfdbfe;color:var(--acc);
+  padding:.34rem .82rem;border-radius:999px;font-size:.76rem;font-weight:700;
+  width:fit-content;margin-bottom:1rem;
+}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.2)}
+.hero-copy h1{font-size:clamp(2rem,3.9vw,3.35rem);line-height:1.1;margin-bottom:.95rem}
+.hero-copy h1 span{
+  background:linear-gradient(120deg,var(--acc),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-copy p{color:var(--mut);max-width:56ch;margin:0 0 1.6rem;font-size:.98rem}
+.hero-copy p strong{color:var(--fg)}
+.btns{display:flex;gap:.65rem;flex-wrap:wrap}
+.btn{
+  background:linear-gradient(135deg,var(--acc),#2563eb);color:#fff;padding:.74rem 1.3rem;border-radius:9px;
+  font-weight:600;font-size:.88rem;transition:var(--tr);display:inline-flex;
+  align-items:center;justify-content:center;gap:.45rem;border:1px solid transparent;cursor:pointer;
+  font-family:inherit;box-shadow:0 4px 12px rgba(29,78,216,.2);
+}
+.btn:hover{background:var(--acc-dark);transform:translateY(-1px)}
+.btn.teal{
+  background:linear-gradient(135deg,var(--teal),#0f766e);
+  box-shadow:0 4px 12px rgba(13,148,136,.2);
+}
+.btn.teal:hover{background:#115e59}
+.btn.outline{background:var(--tile);color:var(--fg);border-color:var(--line);box-shadow:none}
+.btn.outline:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+@media(max-width:520px){
+  .btns{flex-direction:column}
+  .btns .btn{width:100%}
+}
 
-/* SECTION HEAD */
-section{padding:4.5rem 0}
-.sh{margin-bottom:2.2rem}
-.sh h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:.4rem}
-.sh p{color:var(--mut);margin:0;max-width:56ch}
+/* SECTIONS */
+section{padding:3.8rem 0}
+section.alt-band{background:var(--tile);border-block:1px solid var(--line)}
+.sh{margin-bottom:1.85rem}
+.sh h2{font-size:clamp(1.75rem,3.4vw,2.55rem);margin-bottom:.35rem}
+.sh p{color:var(--mut);margin:0;max-width:58ch;font-size:.95rem}
 
 /* SERVICES BENTO */
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
-.svc-card{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:1.7rem;transition:var(--tr)}
-.svc-card:hover{border-color:var(--acc);transform:translateY(-4px)}
-.svc-card .tag{font-size:.74rem;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.7rem;display:block}
-.svc-card h3{font-size:1.3rem;margin-bottom:.45rem}
-.svc-card p{color:var(--mut);font-size:.9rem;margin:0}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem}
+.svc-card{
+  background:var(--tile);border:1px solid var(--line);border-radius:var(--r);
+  padding:1.55rem;transition:var(--tr);border-top:3px solid var(--acc);
+  box-shadow:0 4px 14px rgba(15,23,42,.03);
+}
+.svc-card:nth-child(2){border-top-color:var(--teal)}
+.svc-card:nth-child(3){border-top-color:var(--amber)}
+.svc-card:nth-child(4){border-top-color:#6366f1}
+.svc-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(15,23,42,.07)}
+.svc-card .tag{
+  font-size:.72rem;font-weight:700;color:var(--acc);background:var(--acc-soft);
+  padding:.2rem .55rem;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;
+  margin-bottom:.75rem;display:inline-block;
+}
+.svc-card:nth-child(2) .tag{color:#0f766e;background:var(--teal-soft)}
+.svc-card:nth-child(3) .tag{color:#b45309;background:var(--amber-soft)}
+.svc-card:nth-child(4) .tag{color:#4338ca;background:#eef2ff}
+.svc-card h3{font-size:1.22rem;margin-bottom:.42rem}
+.svc-card p{color:var(--mut);font-size:.89rem;margin:0}
 
 /* PORTFOLIO WITH BROWSER MOCKUP FRAME */
-.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
-.fbtn{background:var(--tile);border:1px solid var(--line);color:var(--mut);padding:.45rem .95rem;border-radius:6px;font:600 .82rem 'Inter',sans-serif;cursor:pointer;transition:var(--tr)}
-.fbtn.active,.fbtn:hover{border-color:var(--acc);color:var(--fg)}
-.fbtn.active{background:var(--acc);color:#ffffff;border-color:var(--acc)}
+.filters{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.45rem}
+.fbtn{
+  background:var(--bg);border:1px solid var(--line);color:var(--mut);
+  padding:.42rem .9rem;border-radius:999px;font:600 .8rem inherit;cursor:pointer;transition:var(--tr);
+}
+.fbtn:hover{border-color:var(--acc);color:var(--acc)}
+.fbtn.active{background:var(--acc);color:#fff;border-color:var(--acc)}
 
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.25rem}
-.pcard{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:var(--tr);text-align:left;color:var(--fg);padding:0;font:inherit;display:flex;flex-direction:column}
-.pcard:hover{border-color:var(--acc);transform:translateY(-5px);box-shadow:0 18px 34px rgba(22,25,34,.1)}
-.browser-bar{background:var(--tile-hi);padding:.55rem .85rem;display:flex;align-items:center;gap:.4rem;border-bottom:1px solid var(--line)}
-.browser-bar i{width:8px;height:8px;border-radius:2px;background:#cbd5e1;display:block}
-.browser-bar span{margin-left:auto;font-size:.7rem;color:var(--mut);font-weight:600}
-.pthumb{height:205px;overflow:hidden;position:relative;background:var(--tile-hi)}
-.pthumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.pcard:hover .pthumb img{transform:scale(1.05)}
-.pplay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(22,25,34,.18)}
-.pplay span{width:44px;height:44px;border-radius:8px;background:rgba(255,255,255,.95);border:1px solid var(--line);display:grid;place-items:center;color:var(--fg);box-shadow:0 6px 16px rgba(15,23,42,.12);transition:var(--tr)}
-.pcard:hover .pplay span{background:var(--acc);color:#ffffff;border-color:var(--acc)}
-.pbody{padding:1.3rem 1.4rem;flex:1;display:flex;flex-direction:column}
-.pbody h3{font-size:1.3rem;margin-bottom:.35rem}
-.pbody p{color:var(--mut);font-size:.88rem;margin:0;flex:1}
-.pmeta{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:.78rem;color:var(--mut)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
+.pcard{
+  background:var(--tile);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;cursor:pointer;transition:var(--tr);text-align:left;color:var(--fg);
+  padding:0;font:inherit;display:flex;flex-direction:column;
+  box-shadow:0 4px 14px rgba(15,23,42,.04);
+}
+.pcard:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 14px 28px rgba(29,78,216,.11)}
+.browser-bar{
+  background:var(--tile-hi);padding:.5rem .85rem;display:flex;align-items:center;
+  gap:.36rem;border-bottom:1px solid var(--line);
+}
+.browser-bar i{width:8px;height:8px;border-radius:50%;display:block}
+.browser-bar i:nth-child(1){background:#f87171}
+.browser-bar i:nth-child(2){background:#fbbf24}
+.browser-bar i:nth-child(3){background:#34d399}
+.browser-bar span{
+  margin-left:auto;font-size:.69rem;color:var(--acc);background:var(--acc-soft);
+  padding:.14rem .5rem;border-radius:999px;font-weight:700;
+}
+.pthumb{height:195px;overflow:hidden;position:relative;background:var(--tile-hi)}
+.pthumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s ease}
+.pcard:hover .pthumb img{transform:scale(1.04)}
+.pplay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,23,42,.15)}
+.pplay span{
+  width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.96);
+  border:1px solid var(--line);display:grid;place-items:center;color:var(--acc);
+  box-shadow:0 6px 16px rgba(15,23,42,.14);transition:var(--tr);font-size:.85rem;
+}
+.pcard:hover .pplay span{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pbody{padding:1.2rem 1.25rem;flex:1;display:flex;flex-direction:column}
+.pbody h3{font-size:1.18rem;margin-bottom:.35rem}
+.pbody p{color:var(--mut);font-size:.87rem;margin:0;flex:1}
+.pmeta{
+  margin-top:.9rem;padding-top:.7rem;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;font-size:.77rem;color:var(--mut);font-weight:500;
+}
 
 /* PRICING */
-.pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
-.prc{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:1.9rem;display:flex;flex-direction:column}
-.prc.hot{border-color:var(--acc);background:linear-gradient(180deg,#eff6fc 0%,var(--tile) 100%)}
-.prc .lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin-bottom:.5rem}
-.prc h3{font-size:1.45rem;margin-bottom:.3rem}
-.prc .amt{font-family:'Space Grotesk',sans-serif;font-size:2.3rem;font-weight:700;margin:.3rem 0 1rem}
-.prc .amt small{font-size:.95rem;font-weight:400;color:var(--mut)}
-.prc ul{list-style:none;padding:0;margin:0 0 1.5rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
-.prc li{color:var(--mut);font-size:.9rem;padding-left:1.3rem;position:relative}
-.prc li::before{content:"→";position:absolute;left:0;color:var(--acc)}
-.prc .note{font-size:.82rem;color:var(--mut);margin-top:auto;padding-top:.8rem;border-top:1px solid var(--line)}
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.15rem}
+.prc{
+  background:var(--tile);border:1px solid var(--line);border-radius:var(--r);
+  padding:1.65rem;display:flex;flex-direction:column;
+  box-shadow:0 4px 14px rgba(15,23,42,.03);
+}
+.prc.hot{
+  border:2px solid var(--acc);
+  background:linear-gradient(180deg,var(--acc-soft) 0%,var(--tile) 48%);
+}
+.prc .lbl{
+  display:inline-block;width:fit-content;font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em;color:var(--amber);
+  background:var(--amber-soft);padding:.18rem .55rem;border-radius:999px;margin-bottom:.55rem;
+}
+.prc.hot .lbl{color:var(--acc);background:#dbeafe}
+.prc h3{font-size:1.3rem;margin-bottom:.25rem}
+.prc .amt{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;margin:.25rem 0 .95rem}
+.prc .amt small{font-family:inherit;font-size:.86rem;font-weight:500;color:var(--mut)}
+.prc ul{list-style:none;padding:0;margin:0 0 1.35rem;display:flex;flex-direction:column;gap:.52rem;flex:1}
+.prc li{color:var(--mut);font-size:.88rem;padding-left:1.25rem;position:relative}
+.prc li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+.prc .note{font-size:.8rem;color:var(--mut);margin-top:auto;padding-top:.75rem;border-top:1px solid var(--line)}
 
 /* FOOTER */
-footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);margin-top:2rem}
-.fbox{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:2.5rem;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem}
-@media(max-width:840px){.fbox{grid-template-columns:1fr;padding:1.8rem}}
-.fbox h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:.8rem}
-.fbox p{color:var(--mut);margin-bottom:1.6rem}
-.flinks{display:flex;flex-direction:column;gap:.75rem}
-.flink{display:flex;align-items:center;gap:.9rem;padding:.7rem .9rem;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);color:var(--fg);font-weight:600;font-size:.92rem;transition:var(--tr)}
-.flink:hover{border-color:var(--acc);color:var(--acc);background:var(--tile-hi)}
-.flink .ic{width:38px;height:38px;border-radius:6px;background:var(--tile);border:1px solid var(--line);color:var(--acc);display:grid;place-items:center;flex:none}
-.flink small{display:block;color:var(--mut);font-weight:400;font-size:.78rem}
-.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-top:2rem;color:var(--mut);font-size:.82rem}
+footer{padding:3.5rem 0 2.2rem;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--bg),#e8eef7)}
+.fbox{
+  background:var(--tile);border:1px solid var(--line);border-radius:16px;
+  padding:2.2rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;
+  box-shadow:0 10px 30px rgba(15,23,42,.05);
+}
+@media(max-width:840px){.fbox{grid-template-columns:1fr;padding:1.45rem}}
+.fbox h2{font-size:clamp(1.65rem,3.6vw,2.45rem);margin-bottom:.7rem}
+.fbox p{color:var(--mut);margin:0 0 1.4rem;font-size:.94rem}
+.flinks{display:flex;flex-direction:column;gap:.65rem}
+.flink{
+  display:flex;align-items:center;gap:.85rem;padding:.65rem .85rem;
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  color:var(--fg);font-weight:600;font-size:.9rem;transition:var(--tr);
+}
+.flink:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+.flink .ic{
+  width:38px;height:38px;border-radius:8px;background:var(--acc-soft);
+  color:var(--acc);display:grid;place-items:center;flex:none;font-weight:700;font-size:.84rem;
+}
+.flink:nth-child(1) .ic{background:var(--teal-soft);color:var(--teal)}
+.flink:nth-child(4) .ic{background:var(--amber-soft);color:var(--amber)}
+.flink small{display:block;color:var(--mut);font-weight:400;font-size:.76rem}
+.fbot{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;
+  margin-top:1.75rem;color:var(--mut);font-size:.81rem;
+}
 
 /* MODAL & LIGHTBOX */
-.ov{position:fixed;inset:0;z-index:60;background:rgba(5,6,8,.85);backdrop-filter:blur(8px);display:grid;place-items:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov{
+  position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.78);
+  backdrop-filter:blur(6px);display:grid;place-items:center;padding:.85rem;
+  opacity:0;pointer-events:none;transition:opacity .2s ease;
+}
 .ov.on{opacity:1;pointer-events:auto}
-.mod{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);width:min(960px,100%);max-height:92vh;overflow:auto;position:relative}
-.mod video{width:100%;max-height:56vh;background:#000}
-.mh{padding:1.4rem 1.7rem .4rem}
-.mh h3{font-size:1.7rem;margin:.25rem 0}
-.mh p{color:var(--mut);margin:0}
-.x{position:absolute;top:.8rem;right:.8rem;width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--tile);color:var(--fg);cursor:pointer;z-index:5;transition:var(--tr)}
-.x:hover{background:var(--acc);color:#ffffff;border-color:var(--acc)}
-.shots{padding:1.2rem 1.7rem 1.8rem}
-.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.75rem}
-.sg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:zoom-in}
-.lb{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:1.5rem;opacity:0;pointer-events:none}
+.mod{
+  background:var(--tile);border:1px solid var(--line);border-radius:14px;
+  width:min(940px,100%);max-height:92vh;overflow:auto;position:relative;
+  box-shadow:0 24px 60px rgba(15,23,42,.28);
+}
+.mod video{width:100%;max-height:54vh;background:#0f172a}
+.mh{padding:1.25rem 1.4rem .45rem}
+.mh h3{font-size:1.5rem;margin:.2rem 0 .35rem}
+.mh p{color:var(--mut);margin:0;font-size:.9rem}
+.x{
+  position:absolute;top:.75rem;right:.75rem;width:36px;height:36px;border-radius:8px;
+  border:1px solid var(--line);background:var(--tile);color:var(--fg);
+  cursor:pointer;z-index:5;transition:var(--tr);font-size:1rem;
+}
+.x:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.shots{padding:.9rem 1.4rem 1.4rem}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.65rem}
+.sg img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;
+  border:1px solid var(--line);cursor:zoom-in;
+}
+.lb{
+  position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.92);
+  display:grid;place-items:center;padding:1.25rem;opacity:0;pointer-events:none;
+}
 .lb.on{opacity:1;pointer-events:auto}
 .lb img{max-width:100%;max-height:90vh;border-radius:8px}
 </style>
@@ -150,48 +329,58 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);margin-top:2rem}
   <div class="wrap">
     <a href="#" class="logo">Lusvard<span>.dev</span></a>
     <div class="nl">
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact">Connect</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#work" data-i18n="nav_work">Work</a>
+      <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+      <a href="#contact" data-i18n="nav_connect">Connect</a>
     </div>
-    <a class="cta" href="#contact">Connect</a>
+    <div class="nav-right">
+      <div class="lang-sw" role="group" aria-label="Language switcher">
+        <button class="lbtn active" type="button" data-lang="en">EN</button>
+        <button class="lbtn" type="button" data-lang="ru">RU</button>
+        <button class="lbtn" type="button" data-lang="hy">HY</button>
+      </div>
+      <a class="cta" href="#contact" data-i18n="nav_connect">Connect</a>
+    </div>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-card">
-      <div class="badge"><span class="dot"></span> Available for Shopify Projects</div>
-      <h1>I’m Lusvard —<br><span>Shopify developer.</span></h1>
-      <p>I help brands build and refine storefronts that actually convert. From custom Liquid sections and high-converting landing pages to full theme setups — I focus on <strong>clean code, fast load times, and effortless mobile shopping</strong>. Based in Yerevan, working worldwide.</p>
-      <div class="btns">
-        <a class="btn" href="#work">Explore my work</a>
-        <a class="btn ghost" href="#contact">Connect</a>
-        <a class="btn ghost" href="mailto:arakelyanlusvard@gmail.com">Email me</a>
+  <div class="wrap">
+    <div class="hero-single-box">
+      <div class="hero-copy">
+        <div class="badge"><span class="dot"></span> <span data-i18n="hero_badge">Available for Shopify Projects</span></div>
+        <h1 data-i18n-html="hero_title">I’m Lusvard —<br><span>Shopify developer.</span></h1>
+        <p data-i18n-html="hero_desc">I help brands build and refine storefronts that actually convert. From custom Liquid sections and high-converting landing pages to full theme setups — I focus on <strong>clean code, fast load times, and effortless mobile shopping</strong>. Based in Yerevan, working worldwide.</p>
+        <div class="btns">
+          <a class="btn" href="#work" data-i18n="btn_work">Explore my work</a>
+          <a class="btn teal" href="#contact" data-i18n="btn_connect">Connect</a>
+          <a class="btn outline" href="mailto:arakelyanlusvard@gmail.com" data-i18n="btn_email">Email me</a>
+        </div>
       </div>
-    </div>
-    <div class="hero-photo">
-      <img src="Professional Corporate Portrait.png" alt="Lusvard Arakelyan">
+      <div class="hero-media">
+        <img src="Professional Corporate Portrait.png" alt="Lusvard Arakelyan" onerror="this.onerror=null;this.src='https://lusvard-a.github.io/Lusvard-Analyst/Professional%20Corporate%20Portrait.png'">
+      </div>
     </div>
   </div>
 </header>
 
 <section id="services">
   <div class="wrap">
-    <div class="sh"><h2>What I do</h2><p>Everything a modern Shopify store needs to launch cleanly, look cohesive, and convert traffic.</p></div>
-    <div class="svc-grid">
-      <div class="svc-card"><span class="tag">01 / Themes</span><h3>Shopify Themes</h3><p>End-to-end theme setup and tailoring — JSON templates, presets, navigation, and brand styling.</p></div>
-      <div class="svc-card"><span class="tag">02 / Liquid</span><h3>Custom Liquid Sections</h3><p>Hand-coded sections built from your Figma or reference, with intuitive settings in the theme editor.</p></div>
-      <div class="svc-card"><span class="tag">03 / Conversion</span><h3>Landing Pages</h3><p>Campaign and product launch pages engineered for clarity, trust, and higher conversion rates.</p></div>
-      <div class="svc-card"><span class="tag">04 / Optimization</span><h3>UI / UX &amp; CRO</h3><p>Product pages, size charts, slide-out carts, and micro-interactions tuned to remove buying friction.</p></div>
+    <div class="sh">
+      <h2 data-i18n="svc_h">What I do</h2>
+      <p data-i18n="svc_p">Everything a modern Shopify store needs to launch cleanly, look cohesive, and convert traffic.</p>
     </div>
+    <div class="svc-grid" id="svcGrid"></div>
   </div>
 </section>
 
-<section id="work">
+<section id="work" class="alt-band">
   <div class="wrap">
-    <div class="sh"><h2>Selected work</h2><p>Real storefront builds, custom sections, and page templates. Click any browser card to watch the walkthrough and inspect screenshots.</p></div>
+    <div class="sh">
+      <h2 data-i18n="work_h">Selected work</h2>
+      <p data-i18n="work_p">Real storefront builds, custom sections, and page templates. Click any browser card to watch the walkthrough and inspect screenshots.</p>
+    </div>
     <div class="filters" id="filters"></div>
     <div class="pgrid" id="grid"></div>
   </div>
@@ -199,47 +388,11 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);margin-top:2rem}
 
 <section id="pricing">
   <div class="wrap">
-    <div class="sh"><h2>Transparent pricing</h2><p>Simple, fixed rates so you know the exact investment before we write a single line of Liquid.</p></div>
-    <div class="pr-grid">
-      <div class="prc hot">
-        <div class="lbl">Most popular</div>
-        <h3>Simple Shopify Store</h3>
-        <div class="amt">$850 – $1,000</div>
-        <ul>
-          <li>Theme setup tailored to your brand identity</li>
-          <li>Core pages: Home, About, Contact &amp; policies</li>
-          <li>Product &amp; collection architecture</li>
-          <li>Payment, shipping &amp; tax configuration</li>
-          <li>Mobile optimization + speed check</li>
-          <li>Full handover so you can manage it easily</li>
-        </ul>
-        <a class="btn" href="mailto:arakelyanlusvard@gmail.com?subject=Simple%20Shopify%20Store">Start a store build</a>
-      </div>
-      <div class="prc">
-        <div class="lbl">Add-ons</div>
-        <h3>Extra Pages &amp; Sections</h3>
-        <div class="amt">$100 <small>/ each</small></div>
-        <ul>
-          <li>Custom page templates (FAQ, care guide, brand story)</li>
-          <li>Custom Liquid section built to your design</li>
-          <li>Interactive size charts, sliders &amp; drawers</li>
-          <li>Multilingual content blocks (EN / IT / HY / RU)</li>
-        </ul>
-        <p class="note">Available standalone or added to a full store build.</p>
-      </div>
-      <div class="prc">
-        <div class="lbl">Custom Scope</div>
-        <h3>Fixes, Speed &amp; CRO</h3>
-        <div class="amt">Fixed Quote</div>
-        <ul>
-          <li>Core Web Vitals &amp; storefront speed cleanup</li>
-          <li>CRO audit of your product &amp; collection pages</li>
-          <li>Third-party app &amp; script integrations</li>
-          <li>Ongoing retainer or task-based support</li>
-        </ul>
-        <p class="note">Message me the details — I'll reply with a clear fixed quote within 24 hours.</p>
-      </div>
+    <div class="sh">
+      <h2 data-i18n="price_h">Transparent pricing</h2>
+      <p data-i18n="price_p">Simple, fixed rates so you know the exact investment before we write a single line of Liquid.</p>
     </div>
+    <div class="pr-grid" id="pricingGrid"></div>
   </div>
 </section>
 
@@ -247,72 +400,495 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);margin-top:2rem}
   <div class="wrap">
     <div class="fbox">
       <div>
-        <h2>Connect with me.</h2>
-        <p>Whether you're launching a new Shopify brand from scratch or need custom Liquid sections and speed improvements on an existing store, send me a quick note. I usually reply within a few hours.</p>
+        <h2 data-i18n="foot_h">Connect with me.</h2>
+        <p data-i18n="foot_p">Whether you're launching a new Shopify brand from scratch or need custom Liquid sections and speed improvements on an existing store, send me a quick note. I usually reply within a few hours.</p>
         <div class="btns">
-          <a class="btn" href="https://t.me/Lusvard_Arakelyan" target="_blank" rel="noopener">Telegram @Lusvard_Arakelyan</a>
-          <a class="btn ghost" href="mailto:arakelyanlusvard@gmail.com">arakelyanlusvard@gmail.com</a>
+          <a class="btn teal" href="https://t.me/Lusvard_Arakelyan" target="_blank" rel="noopener">Telegram @Lusvard_Arakelyan</a>
+          <a class="btn outline" href="mailto:arakelyanlusvard@gmail.com">arakelyanlusvard@gmail.com</a>
         </div>
       </div>
       <div class="flinks">
         <a class="flink" href="https://t.me/Lusvard_Arakelyan" target="_blank" rel="noopener">
           <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.74 3.98-1.73 6.64-2.87 7.97-3.43 3.8-1.58 4.59-1.85 5.1-1.86.11 0 .37.03.53.17.14.12.18.28.2.45-.01.06.01.24 0 .38z"/></svg></span>
-          <span>@Lusvard_Arakelyan<small>Telegram — direct &amp; fastest response</small></span>
+          <span>@Lusvard_Arakelyan<small data-i18n="tg_sub">Telegram — direct &amp; fastest response</small></span>
         </a>
-        <a class="flink" href="mailto:arakelyanlusvard@gmail.com"><span class="ic">✉️</span><span>arakelyanlusvard@gmail.com<small>Email — send project briefs or store links</small></span></a>
-        <a class="flink" href="https://www.linkedin.com/in/lusvard/" target="_blank" rel="noopener"><span class="ic">in</span><span>LinkedIn<small>linkedin.com/in/lusvard</small></span></a>
-        <a class="flink" href="https://www.upwork.com/freelancers/~01661c751ca5ed8c4e" target="_blank" rel="noopener"><span class="ic">U</span><span>Upwork<small>Hire safely with milestone protection</small></span></a>
-        <a class="flink" href="https://github.com/Lusvard-A" target="_blank" rel="noopener"><span class="ic">⌥</span><span>GitHub<small>github.com/Lusvard-A</small></span></a>
+        <a class="flink" href="mailto:arakelyanlusvard@gmail.com">
+          <span class="ic">@</span>
+          <span>arakelyanlusvard@gmail.com<small data-i18n="em_sub">Email — send project briefs or store links</small></span>
+        </a>
+        <a class="flink" href="https://www.linkedin.com/in/lusvard/" target="_blank" rel="noopener">
+          <span class="ic">in</span>
+          <span>LinkedIn<small>linkedin.com/in/lusvard</small></span>
+        </a>
+        <a class="flink" href="https://www.upwork.com/freelancers/~01661c751ca5ed8c4e" target="_blank" rel="noopener">
+          <span class="ic">U</span>
+          <span>Upwork<small data-i18n="uw_sub">Hire safely with milestone protection</small></span>
+        </a>
+        <a class="flink" href="https://github.com/Lusvard-A" target="_blank" rel="noopener">
+          <span class="ic">⌥</span>
+          <span>GitHub<small>github.com/Lusvard-A</small></span>
+        </a>
       </div>
     </div>
-    <div class="fbot"><span>© 2026 Lusvard Arakelyan</span><span>Shopify Developer · Yerevan, Armenia</span></div>
+    <div class="fbot">
+      <span>© 2026 Lusvard Arakelyan</span>
+      <span data-i18n="foot_loc">Shopify Developer · Yerevan, Armenia</span>
+    </div>
   </div>
 </footer>
 
-<div class="ov" id="ov"><div class="mod"><button class="x" id="ovx">✕</button><div id="vh"></div><div class="mh" id="mh"></div><div class="shots" id="shots"></div></div></div>
-<div class="lb" id="lb"><button class="x" id="lbx">✕</button><img id="lbimg" src="" alt="Screenshot"></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="mod"><button class="x" id="ovx" type="button">✕</button><div id="vh"></div><div class="mh" id="mh"></div><div class="shots" id="shots"></div></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" id="lbx" type="button">✕</button><img id="lbimg" src="" alt="Screenshot"></div>
 
 <script>
-const $$=s=>[...document.querySelectorAll(s)];
-const S=t=>"Screenshot 2026-11-10 "+t+".png";
-const PROJECTS=[
-  {cat:"Landing Pages",title:"Campaign Landing Page",desc:"Conversion-focused landing page with a clear visual hierarchy, social proof, and benefit-driven layout.",video:"landing page.mp4",cover:"landing page.png",imgs:["landing page.png",S("192107"),S("192358"),S("192729"),S("192756"),S("193012"),S("193052"),S("193300"),S("193322"),S("193903"),S("194027"),S("194044"),S("194107")]},
-  {cat:"Content & Blog",title:"Blog Posts & Care Guide",desc:"Editorial-style blog layout and a structured care-guide section designed for product education and SEO.",video:"care guide.mp4",cover:"care guide.png",imgs:["care guide.png",S("215855"),S("215909"),S("220134"),S("220201"),S("220555"),S("220608"),S("220621"),S("220634"),S("220644"),S("220705")]},
-  {cat:"Collection Page",title:"Fabrics Collection",desc:"Collection page layout with an optimized product grid, clean filtering, and clear visual hierarchy.",video:"fabrics.mp4",cover:"fabrics.png",imgs:["fabrics.png",S("220933"),S("221010"),S("221037"),S("221105"),S("221152"),S("221235"),S("221342"),S("221411"),S("221432"),S("221457")]},
-  {cat:"Product Page",title:"Product Detail Page",desc:"High-converting PDP featuring sticky add-to-cart, intuitive variant selection, and a clean media gallery.",video:"product.mp4",cover:"products.png",imgs:["products.png",S("221556"),S("221639"),S("221715"),S("221746"),S("221818"),S("221842"),S("222231")]},
-  {cat:"Shopify Theme",title:"Home Page",desc:"Full custom homepage build — hero banner, brand story sections, featured collections, and structured footer.",video:"home page.mp4",cover:"home page.png",imgs:["home page.png",S("194240"),S("194424"),S("194457"),S("194541"),S("194614"),S("194642"),S("194659"),S("194750"),S("194820"),S("194849"),S("194910"),S("195011")]},
-  {cat:"Custom Liquid",title:"Size Chart",desc:"Custom Liquid size-chart section with a responsive measurement table and clean modal trigger.",video:"size chart.mp4",cover:S("222231"),imgs:[S("222231"),S("222314"),S("222345"),S("222406"),S("222447")]},
-  {cat:"Shopify Theme",title:"About Us",desc:"Brand story page crafted with an editorial layout, balanced typography, and a warm, trustworthy tone.",video:"about us .mp4",cover:S("195750"),imgs:[S("195658"),S("195728"),S("195750"),S("195825"),S("195903"),S("195953"),S("200019")]},
-  {cat:"Collection Page",title:"Accessories Collection",desc:"Accessories collection layout with compact product cards and strategic cross-sell placement.",video:"accessories.mp4",cover:S("220849"),imgs:[S("220737"),S("220808"),S("220835"),S("220849")]}
+const $$ = s => [...document.querySelectorAll(s)];
+const S = t => "Screenshot 2026-11-10 " + t + ".png";
+
+const UI = {
+  en: {
+    nav_services: "Services",
+    nav_work: "Work",
+    nav_pricing: "Pricing",
+    nav_connect: "Connect",
+    hero_badge: "Available for Shopify Projects",
+    hero_title: "I’m Lusvard —<br><span>Shopify developer.</span>",
+    hero_desc: "I help brands build and refine storefronts that actually convert. From custom Liquid sections and high-converting landing pages to full theme setups — I focus on <strong>clean code, fast load times, and effortless mobile shopping</strong>. Based in Yerevan, working worldwide.",
+    btn_work: "Explore my work",
+    btn_connect: "Connect",
+    btn_email: "Email me",
+    svc_h: "What I do",
+    svc_p: "Everything a modern Shopify store needs to launch cleanly, look cohesive, and convert traffic.",
+    work_h: "Selected work",
+    work_p: "Real storefront builds, custom sections, and page templates. Click any browser card to watch the walkthrough and inspect screenshots.",
+    price_h: "Transparent pricing",
+    price_p: "Simple, fixed rates so you know the exact investment before we write a single line of Liquid.",
+    filter_all: "All",
+    walkthrough: "🎬 Walkthrough",
+    shots_lbl: "shots",
+    foot_h: "Connect with me.",
+    foot_p: "Whether you're launching a new Shopify brand from scratch or need custom Liquid sections and speed improvements on an existing store, send me a quick note. I usually reply within a few hours.",
+    tg_sub: "Telegram — direct & fastest response",
+    em_sub: "Email — send project briefs or store links",
+    uw_sub: "Hire safely with milestone protection",
+    foot_loc: "Shopify Developer · Yerevan, Armenia"
+  },
+  ru: {
+    nav_services: "Услуги",
+    nav_work: "Проекты",
+    nav_pricing: "Цены",
+    nav_connect: "Связаться",
+    hero_badge: "Открыт для проектов Shopify",
+    hero_title: "Я Лусвард —<br><span>Shopify-разработчик.</span>",
+    hero_desc: "Помогаю брендам создавать и улучшать интернет-магазины, которые действительно продают. От кастомных Liquid-секций и конверсионных лендингов до полной настройки темы — делаю упор на <strong>чистый код, высокую скорость загрузки и удобный мобильный шопинг</strong>. Живу в Ереване, работаю по всему миру.",
+    btn_work: "Смотреть работы",
+    btn_connect: "Связаться",
+    btn_email: "Написать на почту",
+    svc_h: "Чем я занимаюсь",
+    svc_p: "Все, что нужно современному магазину на Shopify для чистого запуска, цельного стиля и высокой конверсии.",
+    work_h: "Избранные проекты",
+    work_p: "Реальные сборки магазинов, кастомные секции и шаблоны страниц. Нажмите на карточку, чтобы посмотреть видеообзор и скриншоты.",
+    price_h: "Прозрачные цены",
+    price_p: "Понятные фиксированные тарифы — вы заранее знаете точный бюджет до написания первой строчки Liquid.",
+    filter_all: "Все",
+    walkthrough: "🎬 Видеообзор",
+    shots_lbl: "фото",
+    foot_h: "Свяжитесь со мной.",
+    foot_p: "Запускаете новый бренд на Shopify с нуля или нужны кастомные Liquid-секции и ускорение существующего магазина — напишите мне. Обычно отвечаю в течение пары часов.",
+    tg_sub: "Telegram — прямой и самый быстрый ответ",
+    em_sub: "Email — для брифов и ссылок на магазин",
+    uw_sub: "Безопасная работа по этапам на Upwork",
+    foot_loc: "Shopify-разработчик · Ереван, Армения"
+  },
+  hy: {
+    nav_services: "Ծառայություններ",
+    nav_work: "Աշխատանքներ",
+    nav_pricing: "Գներ",
+    nav_connect: "Կապ",
+    hero_badge: "Հասանելի եմ Shopify նախագծերի համար",
+    hero_title: "Ես Լուսվարդն եմ —<br><span>Shopify ծրագրավորող։</span>",
+    hero_desc: "Օգնում եմ բրենդներին ստեղծել և կատարելագործել առցանց խանութներ, որոնք իրական վաճառք են ապահովում։ Հատուկ Liquid բաժիններից և լենդինգ էջերից մինչև թեմայի ամբողջական կարգավորում՝ կենտրոնանում եմ <strong>մաքուր կոդի, արագ բեռնման և հարմար մոբայլ գնումների</strong> վրա։ Երևանից՝ աշխարհի բոլոր կետերի համար։",
+    btn_work: "Դիտել աշխատանքները",
+    btn_connect: "Կապվել",
+    btn_email: "Գրել էլ․ փոստով",
+    svc_h: "Ինչ եմ անում",
+    svc_p: "Այն ամենը, ինչ անհրաժեշտ է ժամանակակից Shopify խանութին՝ մաքուր մեկնարկի և բարձր կոնվերսիայի համար։",
+    work_h: "Ընտրված աշխատանքներ",
+    work_p: "Իրական խանութների կառուցում, հատուկ բաժիններ և էջերի ձևանմուշներ։ Սեղմեք քարտի վրա՝ դիտելու տեսանյութը և նկարները։",
+    price_h: "Թափանցիկ գներ",
+    price_p: "Հստակ ֆիքսված գներ, որպեսզի նախապես իմանաք ներդրման չափը՝ նախքան աշխատանքը սկսելը։",
+    filter_all: "Բոլորը",
+    walkthrough: "🎬 Տեսանյութ",
+    shots_lbl: "նկար",
+    foot_h: "Կապ հաստատեք ինձ հետ։",
+    foot_p: "Եթե գործարկում եք նոր Shopify բրենդ զրոյից կամ գործող խանութի համար անհրաժեշտ են հատուկ Liquid բաժիններ և արագացում, գրեք ինձ։ Սովորաբար պատասխանում եմ մի քանի ժամվա ընթացքում։",
+    tg_sub: "Telegram — ուղիղ և ամենաարագ պատասխան",
+    em_sub: "Email — ուղարկեք նախագծի մանրամասները",
+    uw_sub: "Ապահով համագործակցություն Upwork-ում",
+    foot_loc: "Shopify ծրագրավորող · Երևան, Հայաստան"
+  }
+};
+
+const SERVICES = [
+  {
+    tag: "01 / Themes",
+    h: { en: "Shopify Themes", ru: "Темы Shopify", hy: "Shopify թեմաներ" },
+    p: {
+      en: "End-to-end theme setup and tailoring — JSON templates, presets, navigation, and brand styling.",
+      ru: "Полная настройка и адаптация темы — JSON-шаблоны, пресеты, навигация и фирменный стиль.",
+      hy: "Թեմայի ամբողջական կարգավորում և հարմարեցում՝ JSON ձևանմուշներ, նավիգացիա և բրենդային ոճ։"
+    }
+  },
+  {
+    tag: "02 / Liquid",
+    h: { en: "Custom Liquid Sections", ru: "Кастомные Liquid-секции", hy: "Հատուկ Liquid բաժիններ" },
+    p: {
+      en: "Hand-coded sections built from your Figma or reference, with intuitive settings in the theme editor.",
+      ru: "Написанные вручную секции по вашему Figma-макету или референсу с удобными настройками в редакторе тем.",
+      hy: "Ձեռքով գրված բաժիններ ձեր Figma դիզայնի հիման վրա՝ հարմար կարգավորումներով թեմայի խմբագրիչում։"
+    }
+  },
+  {
+    tag: "03 / Conversion",
+    h: { en: "Landing Pages", ru: "Лендинг-страницы", hy: "Լենդինգ էջեր" },
+    p: {
+      en: "Campaign and product launch pages engineered for clarity, trust, and higher conversion rates.",
+      ru: "Страницы под запуск продуктов и рекламные кампании, спроектированные для доверия и высокой конверсии.",
+      hy: "Ապրանքների գործարկման և արշավների էջեր՝ ստեղծված վստահության և բարձր կոնվերսիայի համար։"
+    }
+  },
+  {
+    tag: "04 / Optimization",
+    h: { en: "UI / UX & CRO", ru: "UI / UX и CRO", hy: "UI / UX և CRO" },
+    p: {
+      en: "Product pages, size charts, slide-out carts, and micro-interactions tuned to remove buying friction.",
+      ru: "Страницы товаров, таблицы размеров, выдвижные корзины и микро-взаимодействия, убирающие барьеры к покупке.",
+      hy: "Ապրանքի էջեր, չափսերի աղյուսակներ, սահող զամբյուղներ և միկրո-ինտերակցիաներ՝ գնումը հեշտացնելու համար։"
+    }
+  }
 ];
-let activeCat="All";
-function renderFilters(){
-  const cats=["All",...new Set(PROJECTS.map(p=>p.cat))];
-  document.getElementById('filters').innerHTML=cats.map(c=>`<button class="fbtn ${c===activeCat?'active':''}" data-cat="${c}">${c}</button>`).join('');
-  $$('.fbtn').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderFilters();renderGrid();});
+
+const PROJECTS = [
+  {
+    catKey: "Landing Pages",
+    cat: { en: "Landing Pages", ru: "Лендинги", hy: "Լենդինգներ" },
+    title: { en: "Campaign Landing Page", ru: "Промо-лендинг запуска", hy: "Արշավի լենդինգ էջ" },
+    desc: {
+      en: "Conversion-focused landing page with a clear visual hierarchy, social proof, and benefit-driven layout.",
+      ru: "Конверсионный лендинг с четкой визуальной иерархией, социальными доказательствами и акцентом на выгоды.",
+      hy: "Կոնվերսիոն լենդինգ էջ՝ հստակ տեսողական կառուցվածքով, սոցիալական ապացույցներով և առավելություններով։"
+    },
+    video: "landing page.mp4",
+    cover: "landing page.png",
+    imgs: ["landing page.png",S("192107"),S("192358"),S("192729"),S("192756"),S("193012"),S("193052"),S("193300"),S("193322"),S("193903"),S("194027"),S("194044"),S("194107")]
+  },
+  {
+    catKey: "Content & Blog",
+    cat: { en: "Content & Blog", ru: "Контент и блог", hy: "Բովանդակություն և բլոգ" },
+    title: { en: "Blog Posts & Care Guide", ru: "Блог и руководство по уходу", hy: "Բլոգ և խնամքի ուղեցույց" },
+    desc: {
+      en: "Editorial-style blog layout and a structured care-guide section designed for product education and SEO.",
+      ru: "Журнальный макет блога и структурированный раздел по уходу за изделиями для обучения покупателей и SEO.",
+      hy: "Խմբագրական ոճի բլոգ և խնամքի ուղեցույցի բաժին՝ գնորդների իրազեկման և SEO-ի համար։"
+    },
+    video: "care guide.mp4",
+    cover: "care guide.png",
+    imgs: ["care guide.png",S("215855"),S("215909"),S("220134"),S("220201"),S("220555"),S("220608"),S("220621"),S("220634"),S("220644"),S("220705")]
+  },
+  {
+    catKey: "Collection Page",
+    cat: { en: "Collection Page", ru: "Коллекции", hy: "Հավաքածուներ" },
+    title: { en: "Fabrics Collection", ru: "Коллекция тканей", hy: "Գործվածքների հավաքածու" },
+    desc: {
+      en: "Collection page layout with an optimized product grid, clean filtering, and clear visual hierarchy.",
+      ru: "Страница коллекции с оптимизированной сеткой товаров, аккуратной фильтрацией и понятной структурой.",
+      hy: "Հավաքածուի էջ՝ օպտիմալացված ապրանքային ցանցով, մաքուր ֆիլտրումով և հստակ կառուցվածքով։"
+    },
+    video: "fabrics.mp4",
+    cover: "fabrics.png",
+    imgs: ["fabrics.png",S("220933"),S("221010"),S("221037"),S("221105"),S("221152"),S("221235"),S("221342"),S("221411"),S("221432"),S("221457")]
+  },
+  {
+    catKey: "Product Page",
+    cat: { en: "Product Page", ru: "Карточка товара", hy: "Ապրանքի էջ" },
+    title: { en: "Product Detail Page", ru: "Детальная страница товара", hy: "Ապրանքի մանրամասն էջ" },
+    desc: {
+      en: "High-converting PDP featuring sticky add-to-cart, intuitive variant selection, and a clean media gallery.",
+      ru: "Конверсионная страница товара с липкой кнопкой покупки, удобным выбором вариантов и чистой галереей.",
+      hy: "Բարձր կոնվերսիայով ապրանքի էջ՝ ֆիքսված զամբյուղի կոճակով, տարբերակների ընտրությամբ և մեդիա պատկերասրահով։"
+    },
+    video: "product.mp4",
+    cover: "products.png",
+    imgs: ["products.png",S("221556"),S("221639"),S("221715"),S("221746"),S("221818"),S("221842"),S("222231")]
+  },
+  {
+    catKey: "Shopify Theme",
+    cat: { en: "Shopify Theme", ru: "Тема Shopify", hy: "Shopify թեմա" },
+    title: { en: "Home Page", ru: "Главная страница", hy: "Գլխավոր էջ" },
+    desc: {
+      en: "Full custom homepage build — hero banner, brand story sections, featured collections, and structured footer.",
+      ru: "Полностью кастомная главная страница — баннер, история бренда, подборки коллекций и структурированный футер.",
+      hy: "Ամբողջական հատուկ գլխավոր էջ՝ հերո բաններ, բրենդի պատմություն, հավաքածուներ և կառուցվածքային ֆութեր։"
+    },
+    video: "home page.mp4",
+    cover: "home page.png",
+    imgs: ["home page.png",S("194240"),S("194424"),S("194457"),S("194541"),S("194614"),S("194642"),S("194659"),S("194750"),S("194820"),S("194849"),S("194910"),S("195011")]
+  },
+  {
+    catKey: "Custom Liquid",
+    cat: { en: "Custom Liquid", ru: "Кастомный Liquid", hy: "Հատուկ Liquid" },
+    title: { en: "Size Chart", ru: "Таблица размеров", hy: "Չափսերի աղյուսակ" },
+    desc: {
+      en: "Custom Liquid size-chart section with a responsive measurement table and clean modal trigger.",
+      ru: "Кастомная Liquid-секция таблицы размеров с адаптивной сеткой замеров и удобным модальным окном.",
+      hy: "Հատուկ Liquid չափսերի աղյուսակ՝ ադապտիվ չափումներով և մաքուր մոդալ պատուհանով։"
+    },
+    video: "size chart.mp4",
+    cover: S("222231"),
+    imgs: [S("222231"),S("222314"),S("222345"),S("222406"),S("222447")]
+  },
+  {
+    catKey: "Shopify Theme",
+    cat: { en: "Shopify Theme", ru: "Тема Shopify", hy: "Shopify թեմա" },
+    title: { en: "About Us", ru: "Страница «О бренде»", hy: "«Մեր մասին» էջ" },
+    desc: {
+      en: "Brand story page crafted with an editorial layout, balanced typography, and a warm, trustworthy tone.",
+      ru: "Страница истории бренда с журнальной версткой, выверенной типографикой и доверительной подачей.",
+      hy: "Բրենդի պատմության էջ՝ խմբագրական դասավորությամբ, հավասարակշռված տիպոգրաֆիկայով և վստահելի ոճով։"
+    },
+    video: "about us .mp4",
+    cover: S("195750"),
+    imgs: [S("195658"),S("195728"),S("195750"),S("195825"),S("195903"),S("195953"),S("200019")]
+  },
+  {
+    catKey: "Collection Page",
+    cat: { en: "Collection Page", ru: "Коллекции", hy: "Հավաքածուներ" },
+    title: { en: "Accessories Collection", ru: "Коллекция аксессуаров", hy: "Աքսեսուարների հավաքածու" },
+    desc: {
+      en: "Accessories collection layout with compact product cards and strategic cross-sell placement.",
+      ru: "Страница аксессуаров с компактными карточками товаров и продуманными кросс-продажами.",
+      hy: "Աքսեսուարների հավաքածու՝ կոմպակտ ապրանքային քարտերով և ռազմավարական խաչաձև վաճառքներով։"
+    },
+    video: "accessories.mp4",
+    cover: S("220849"),
+    imgs: [S("220737"),S("220808"),S("220835"),S("220849")]
+  }
+];
+
+const PRICING = [
+  {
+    hot: true,
+    lbl: { en: "Most popular", ru: "Популярный выбор", hy: "Ամենապահանջվածը" },
+    name: { en: "Simple Shopify Store", ru: "Базовый магазин Shopify", hy: "Պարզ Shopify խանութ" },
+    amt: { en: "$850 – $1,000", ru: "$850 – $1,000", hy: "$850 – $1,000" },
+    items: {
+      en: [
+        "Theme setup tailored to your brand identity",
+        "Core pages: Home, About, Contact & policies",
+        "Product & collection architecture",
+        "Payment, shipping & tax configuration",
+        "Mobile optimization + speed check",
+        "Full handover so you can manage it easily"
+      ],
+      ru: [
+        "Настройка темы под стиль вашего бренда",
+        "Основные страницы: Главная, О нас, Контакты и правила",
+        "Структура товаров и коллекций",
+        "Настройка оплаты, доставки и налогов",
+        "Мобильная оптимизация + проверка скорости",
+        "Полная передача проекта для удобного управления"
+      ],
+      hy: [
+        "Թեմայի կարգավորում ձեր բրենդի ինքնությանը համապատասխան",
+        "Հիմնական էջեր՝ Գլխավոր, Մեր մասին, Կապ և քաղաքականություններ",
+        "Ապրանքների և հավաքածուների կառուցվածք",
+        "Վճարումների, առաքման և հարկերի կարգավորում",
+        "Մոբայլ օպտիմալացում + արագության ստուգում",
+        "Ամբողջական հանձնում՝ հեշտ կառավարման համար"
+      ]
+    },
+    cta: { en: "Start a store build", ru: "Заказать сборку магазина", hy: "Սկսել խանութի ստեղծումը" }
+  },
+  {
+    hot: false,
+    lbl: { en: "Add-ons", ru: "Дополнения", hy: "Հավելումներ" },
+    name: { en: "Extra Pages & Sections", ru: "Доп. страницы и секции", hy: "Լրացուցիչ էջեր և բաժիններ" },
+    amt: { en: "$100", ru: "$100", hy: "$100" },
+    unit: { en: "/ each", ru: "/ за блок", hy: "/ հատը" },
+    items: {
+      en: [
+        "Custom page templates (FAQ, care guide, brand story)",
+        "Custom Liquid section built to your design",
+        "Interactive size charts, sliders & drawers",
+        "Multilingual content blocks (EN / IT / HY / RU)"
+      ],
+      ru: [
+        "Кастомные шаблоны страниц (FAQ, уход, история бренда)",
+        "Индивидуальная Liquid-секция по вашему дизайну",
+        "Интерактивные таблицы размеров, слайдеры и панели",
+        "Мультиязычные блоки контента (EN / IT / HY / RU)"
+      ],
+      hy: [
+        "Հատուկ էջերի ձևանմուշներ (ՀՏՀ, խնամքի ուղեցույց, բրենդի պատմություն)",
+        "Անհատական Liquid բաժին՝ ըստ ձեր դիզայնի",
+        "Ինտերակտիվ չափսերի աղյուսակներ, սլայդերներ և մոդալներ",
+        "Բազմալեզու բովանդակության բլոկներ (EN / IT / HY / RU)"
+      ]
+    },
+    note: {
+      en: "Available standalone or added to a full store build.",
+      ru: "Доступно отдельно или как дополнение к сборке магазина.",
+      hy: "Հասանելի է առանձին կամ խանութի ամբողջական կառուցման հետ։"
+    }
+  },
+  {
+    hot: false,
+    lbl: { en: "Custom Scope", ru: "Индивидуально", hy: "Անհատական ծավալ" },
+    name: { en: "Fixes, Speed & CRO", ru: "Правки, скорость и CRO", hy: "Շտկումներ, արագություն և CRO" },
+    amt: { en: "Fixed Quote", ru: "Фикс. оценка", hy: "Ֆիքսված գին" },
+    items: {
+      en: [
+        "Core Web Vitals & storefront speed cleanup",
+        "CRO audit of your product & collection pages",
+        "Third-party app & script integrations",
+        "Ongoing retainer or task-based support"
+      ],
+      ru: [
+        "Оптимизация Core Web Vitals и скорости магазина",
+        "CRO-аудит страниц товаров и коллекций",
+        "Интеграция сторонних приложений и скриптов",
+        "Постоянное сопровождение или разовые задачи"
+      ],
+      hy: [
+        "Core Web Vitals-ի և խանութի արագության բարելավում",
+        "Ապրանքների և հավաքածուների էջերի CRO աուդիտ",
+        "Կողմնակի հավելվածների և սկրիպտների ինտեգրում",
+        "Մշտական աջակցություն կամ առանձին առաջադրանքներ"
+      ]
+    },
+    note: {
+      en: "Message me the details — I'll reply with a clear fixed quote within 24 hours.",
+      ru: "Напишите детали задачи — отвечу с точной фиксированной ценой в течение 24 часов.",
+      hy: "Ուղարկեք մանրամասները՝ 24 ժամվա ընթացքում կպատասխանեմ հստակ ֆիքսված գնով։"
+    }
+  }
+];
+
+let currentLang = "en";
+let activeCat = "All";
+
+function t(k) {
+  return UI[currentLang][k] || UI.en[k] || k;
 }
-function renderGrid(){
-  const list=activeCat==="All"?PROJECTS:PROJECTS.filter(p=>p.cat===activeCat);
-  document.getElementById('grid').innerHTML=list.map(p=>{
-    const idx=PROJECTS.indexOf(p);
-    return `<button class="pcard" data-i="${idx}"><div class="browser-bar"><i></i><i></i><i></i><span>${p.cat}</span></div><div class="pthumb"><img src="${p.cover}" alt="${p.title}" loading="lazy"><span class="pplay"><span>▶</span></span></div><div class="pbody"><h3>${p.title}</h3><p>${p.desc}</p><div class="pmeta"><span>🎬 Walkthrough</span><span>🖼 ${p.imgs.length} shots</span></div></div></button>`;
-  }).join('');
-  $$('.pcard').forEach(b=>b.onclick=()=>openProj(+b.dataset.i));
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  $$(".lang-sw .lbtn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  renderServices();
+  renderFilters();
+  renderGrid();
+  renderPricing();
 }
-renderFilters();renderGrid();
-const ov=document.getElementById('ov'),lb=document.getElementById('lb');
-function openProj(i){
-  const p=PROJECTS[i];
-  document.getElementById('vh').innerHTML=`<video src="${p.video}" controls playsinline preload="metadata" poster="${p.cover}"></video>`;
-  document.getElementById('mh').innerHTML=`<h3>${p.title}</h3><p>${p.desc}</p>`;
-  document.getElementById('shots').innerHTML=`<div class="sg">${p.imgs.map(s=>`<img src="${s}" alt="${p.title}" loading="lazy">`).join('')}</div>`;
-  $$('#shots .sg img').forEach(im=>im.onclick=()=>{document.getElementById('lbimg').src=im.src;lb.classList.add('on')});
-  ov.classList.add('on');document.body.style.overflow='hidden';
+
+function renderServices() {
+  document.getElementById("svcGrid").innerHTML = SERVICES.map(s => `
+    <div class="svc-card">
+      <span class="tag">${s.tag}</span>
+      <h3>${s.h[currentLang]}</h3>
+      <p>${s.p[currentLang]}</p>
+    </div>
+  `).join("");
 }
-function closeOv(){ov.classList.remove('on');document.body.style.overflow='';const v=ov.querySelector('video');if(v)v.pause()}
-document.getElementById('ovx').onclick=closeOv;ov.onclick=e=>{if(e.target===ov)closeOv()};
-document.getElementById('lbx').onclick=()=>lb.classList.remove('on');lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeOv();lb.classList.remove('on')}});
+
+function renderFilters() {
+  const keys = ["All", ...new Set(PROJECTS.map(p => p.catKey))];
+  document.getElementById("filters").innerHTML = keys.map(k => {
+    const label = k === "All" ? t("filter_all") : PROJECTS.find(p => p.catKey === k).cat[currentLang];
+    return `<button class="fbtn ${k === activeCat ? "active" : ""}" type="button" data-cat="${k}">${label}</button>`;
+  }).join("");
+  $$(".fbtn").forEach(b => {
+    b.onclick = () => {
+      activeCat = b.dataset.cat;
+      renderFilters();
+      renderGrid();
+    };
+  });
+}
+
+function renderGrid() {
+  const list = activeCat === "All" ? PROJECTS : PROJECTS.filter(p => p.catKey === activeCat);
+  document.getElementById("grid").innerHTML = list.map(p => {
+    const idx = PROJECTS.indexOf(p);
+    return `
+      <button class="pcard" type="button" data-i="${idx}">
+        <div class="browser-bar"><i></i><i></i><i></i><span>${p.cat[currentLang]}</span></div>
+        <div class="pthumb">
+          <img src="${p.cover}" alt="${p.title[currentLang]}" loading="lazy">
+          <span class="pplay"><span>▶</span></span>
+        </div>
+        <div class="pbody">
+          <h3>${p.title[currentLang]}</h3>
+          <p>${p.desc[currentLang]}</p>
+          <div class="pmeta"><span>${t("walkthrough")}</span><span>🖼 ${p.imgs.length} ${t("shots_lbl")}</span></div>
+        </div>
+      </button>
+    `;
+  }).join("");
+  $$(".pcard").forEach(b => { b.onclick = () => openProj(+b.dataset.i); });
+}
+
+function renderPricing() {
+  document.getElementById("pricingGrid").innerHTML = PRICING.map(pl => `
+    <div class="prc ${pl.hot ? "hot" : ""}">
+      <div class="lbl">${pl.lbl[currentLang]}</div>
+      <h3>${pl.name[currentLang]}</h3>
+      <div class="amt">${pl.amt[currentLang]}${pl.unit ? ` <small>${pl.unit[currentLang]}</small>` : ""}</div>
+      <ul>${pl.items[currentLang].map(it => `<li>${it}</li>`).join("")}</ul>
+      ${pl.cta
+        ? `<a class="btn" href="mailto:arakelyanlusvard@gmail.com?subject=Simple%20Shopify%20Store">${pl.cta[currentLang]}</a>`
+        : `<p class="note">${pl.note[currentLang]}</p>`}
+    </div>
+  `).join("");
+}
+
+const ov = document.getElementById("ov"), lb = document.getElementById("lb");
+function openProj(i) {
+  const p = PROJECTS[i];
+  document.getElementById("vh").innerHTML = `<video src="${p.video}" controls playsinline preload="metadata" poster="${p.cover}"></video>`;
+  document.getElementById("mh").innerHTML = `<h3>${p.title[currentLang]}</h3><p>${p.desc[currentLang]}</p>`;
+  document.getElementById("shots").innerHTML = `<div class="sg">${p.imgs.map(s => `<img src="${s}" alt="${p.title[currentLang]}" loading="lazy">`).join("")}</div>`;
+  $$("#shots .sg img").forEach(im => {
+    im.onclick = () => {
+      document.getElementById("lbimg").src = im.src;
+      lb.classList.add("on");
+    };
+  });
+  ov.classList.add("on");
+  document.body.classList.add("modal-open");
+}
+
+function closeOv() {
+  ov.classList.remove("on");
+  document.body.classList.remove("modal-open");
+  const v = ov.querySelector("video");
+  if (v) v.pause();
+}
+
+$$(".lang-sw .lbtn").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+document.getElementById("ovx").onclick = closeOv;
+ov.onclick = e => { if (e.target === ov) closeOv(); };
+document.getElementById("lbx").onclick = () => lb.classList.remove("on");
+lb.onclick = e => { if (e.target === lb) lb.classList.remove("on"); };
+addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    closeOv();
+    lb.classList.remove("on");
+  }
+});
+
+setLang("en");
 </script>
 </body>
 </html>
